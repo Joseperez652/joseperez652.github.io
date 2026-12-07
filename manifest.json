@@ -1,10 +1,10 @@
 {
-  "name": "JRC Game",
-  "short_name": "JRC Game",
-  "start_url": "./index.html",
+  "name": "JRC Gaming Engine",
+  "short_name": "JRC Engine",
+  "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
-  "orientation": "landscape",
+  "display": "standalone",
+  "orientation": "any",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [

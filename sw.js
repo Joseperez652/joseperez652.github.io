@@ -1,10 +1,9 @@
-const CACHE = 'jrc-game-v2';
+const CACHE = 'jrc-editor-v1';
 const SHELL = [
   './',
   './index.html',
-  './jrcgame.js?v=web-2',
-  './jrcgame.wasm?v=web-2',
-  './game.pak?v=web-2',
+  './jrceditor.js?v=editor-1',
+  './jrceditor.wasm?v=editor-1',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
@@ -21,7 +20,7 @@ self.addEventListener('install', function (event) {
 self.addEventListener('activate', function (event) {
   event.waitUntil(caches.keys().then(function (names) {
     return Promise.all(names.filter(function (name) {
-      return name.startsWith('jrc-game-') && name !== CACHE;
+      return (name.startsWith('jrc-game-') || name.startsWith('jrc-editor-')) && name !== CACHE;
     }).map(function (name) {
       return caches.delete(name);
     }));
