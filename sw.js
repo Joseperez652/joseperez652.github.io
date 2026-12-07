@@ -1,9 +1,10 @@
-const CACHE = 'jrc-editor-v1';
+const CACHE = 'jrc-editor-v2';
 const SHELL = [
   './',
   './index.html',
-  './jrceditor.js?v=editor-1',
-  './jrceditor.wasm?v=editor-1',
+  './project-import.js?v=editor-2',
+  './jrceditor.js?v=editor-2',
+  './jrceditor.wasm?v=editor-2',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'

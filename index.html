@@ -27,7 +27,8 @@
 <canvas id="canvas" tabindex="0" aria-label="JRC Gaming Engine editor"></canvas>
 <textarea id="jrc-keyboard" autocomplete="off" autocapitalize="off" spellcheck="false" aria-hidden="true"></textarea>
 <div id="loading"><strong id="status">Starting JRC Gaming Engine…</strong><div id="error"></div></div>
-<script src="jrceditor.js?v=editor-1"></script>
+<script src="project-import.js?v=editor-2"></script>
+<script src="jrceditor.js?v=editor-2"></script>
 <script>
 (function () {
   var status = document.getElementById('status');
@@ -54,11 +55,12 @@
   }
   createJRCEditor({
     canvas: canvas,
-    locateFile: function (file) { return file + '?v=editor-1'; },
+    locateFile: function (file) { return file + '?v=editor-2'; },
     print: function (text) { console.log(text); },
     printErr: function (text) { console.warn(text); },
     onAbort: function (reason) { window.jrcEditorError('The editor stopped: ' + reason); }
   }).then(function (module) {
+    window.jrcEditorModule = module;
     module._jrcEditorPrepare();
   }).catch(function (reason) {
     window.jrcEditorError(reason && reason.message ? reason.message : String(reason));
