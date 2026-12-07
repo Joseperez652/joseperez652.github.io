@@ -1,0 +1,6 @@
+Built-in sound effects. All are CC0 (public domain); no attribution required.
+
+sounds/ui/: Kenney - Interface Sounds (https://opengameart.org/content/interface-sounds), CC0 1.0 Universal (100 files)
+sounds/rpg/: Kenney - 50 RPG sound effects (https://opengameart.org/content/50-rpg-sound-effects), CC0 1.0 Universal (51 files)
+sounds/scifi/: Kenney - Sci-fi Sounds (https://opengameart.org/content/sci-fi-sounds), CC0 1.0 Universal (73 files)
+sounds/fantasy/: artisticdude - RPG Sound Pack (https://opengameart.org/content/rpg-sound-pack), CC0 1.0 Universal (96 files)

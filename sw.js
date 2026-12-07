@@ -1,10 +1,11 @@
-const CACHE = 'jrc-editor-v2';
+const CACHE = 'jrc-editor-v5';
 const SHELL = [
   './',
   './index.html',
-  './project-import.js?v=editor-2',
-  './jrceditor.js?v=editor-2',
-  './jrceditor.wasm?v=editor-2',
+  './project-import.js?v=editor-5',
+  './asset-loader.js?v=editor-5',
+  './jrceditor.js?v=editor-5',
+  './jrceditor.wasm?v=editor-5',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
@@ -32,6 +33,7 @@ self.addEventListener('activate', function (event) {
 
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
+  if (new URL(event.request.url).pathname.indexOf('/engine-assets/') !== -1) return;
   event.respondWith(fetch(event.request, {cache: 'no-cache'}).then(function (response) {
     if (response && response.ok && new URL(event.request.url).origin === self.location.origin) {
       var copy = response.clone();
