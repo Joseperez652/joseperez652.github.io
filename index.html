@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>JRC Game</title>
+<!-- Add to Home Screen: the game opens full screen with its own icon. -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none;
+               -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #game { position: fixed; inset: 0; background: #000; }
+  #canvas { display: block; width: 100%; height: 100%; outline: none; }
+  #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+             color: #6f6; font: 16px system-ui, sans-serif; gap: 14px; text-align: center; padding: 20px; box-sizing: border-box; }
+  #bar { width: min(320px, 70vw); height: 6px; background: #142; border-radius: 3px; overflow: hidden; }
+  #fill { width: 0; height: 100%; background: #3c6; transition: width .2s; }
+  #error { color: #f87; max-width: 560px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div id="game"><canvas id="canvas" tabindex="0"></canvas></div>
+<div id="loading"><div id="what">Loading…</div><div id="bar"><div id="fill"></div></div><div id="error"></div></div>
+<script>
+// The game is one file, game.pak: "JRCPAK1\n", then for every file a 4-byte name length, the UTF-8 name,
+// a 4-byte size and the bytes (little-endian). It is unpacked into /project for the engine.
+(function () {
+  var what = document.getElementById('what'), fill = document.getElementById('fill'), err = document.getElementById('error');
+  var loading = document.getElementById('loading');
+  var gameFailed = false;
+  window.jrcShowError = function (text) {
+    gameFailed = true;
+    loading.style.display = 'flex';
+    what.textContent = 'Something went wrong';
+    err.textContent = text;
+    document.getElementById('bar').style.display = 'none';
+  };
+  window.jrcGameReady = function () {
+    what.textContent = 'Game ready';
+    loading.style.display = 'none';
+  };
+  window.addEventListener('error', function (e) { window.jrcShowError(String(e.message || e)); });
+  window.jrcGameEnded = function () {
+    if (gameFailed) return;
+    loading.style.display = 'flex';
+    what.textContent = 'Thanks for playing!';
+    document.getElementById('bar').style.display = 'none';
+  };
+
+  function download(url, onProgress) {
+    return new Promise(function (resolve, reject) {
+      var x = new XMLHttpRequest();
+      x.open('GET', url);
+      x.responseType = 'arraybuffer';
+      x.onprogress = function (e) { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+      x.onload = function () { x.status >= 200 && x.status < 300 || x.status === 0 && x.response ? resolve(x.response) : reject(new Error(url + ': ' + x.status)); };
+      x.onerror = function () {
+        reject(new Error(location.protocol === 'file:'
+          ? 'Web games cannot run from a file on your PC. Upload the folder to itch.io or GitHub Pages, or use "Test in Browser" in the editor.'
+          : 'Could not download ' + url + '.'));
+      };
+      x.send();
+    });
+  }
+
+  var pakProgress = 0, wasmProgress = 0;
+  function showProgress() { fill.style.width = Math.round((pakProgress * 0.85 + wasmProgress * 0.15) * 100) + '%'; }
+
+  var pak = download('game.pak?v=web-2', function (p) { pakProgress = p; showProgress(); });
+  // jrcgame.js (the engine) loads at the same time; it calls this when ready.
+  window.jrcEngineLoaded = function () { start(createJRCGame({
+    canvas: document.getElementById('canvas'),
+    locateFile: function (f) { return f + '?v=web-2'; },
+    print: function (t) { console.log(t); },
+    printErr: function (t) { console.warn(t); },
+    onAbort: function (r) { window.jrcShowError('The game stopped: ' + r); }
+  })); };
+
+  function start(engine) { Promise.all([pak, engine]).then(function (r) {
+    var data = r[0], Module = r[1];
+    wasmProgress = 1; showProgress();
+    what.textContent = 'Starting…';
+    var view = new DataView(data), bytes = new Uint8Array(data);
+    var magic = new TextDecoder().decode(bytes.subarray(0, 8));
+    if (magic !== 'JRCPAK1\n') throw new Error('game.pak is damaged or from another program.');
+    var at = 8, dec = new TextDecoder(), count = 0;
+    while (at < bytes.length) {
+      var nameLen = view.getUint32(at, true); at += 4;
+      var name = dec.decode(bytes.subarray(at, at + nameLen)); at += nameLen;
+      var size = view.getUint32(at, true); at += 4;
+      var path = '/project/' + name;
+      var dir = path.substring(0, path.lastIndexOf('/'));
+      Module.FS.mkdirTree(dir);
+      Module.FS.writeFile(path, bytes.subarray(at, at + size));
+      at += size; count++;
+    }
+    Module.FS.mkdirTree('/data');
+    console.log('Unpacked ' + count + ' game files');
+    what.textContent = 'Starting…';
+    document.getElementById('canvas').focus();
+    Module.callMain([]);
+  }).catch(function (e) { window.jrcShowError(e.message || String(e)); }); }
+})();
+</script>
+<script src="jrcgame.js?v=web-2" async onload="jrcEngineLoaded()" onerror="jrcShowError('Could not load jrcgame.js.')"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function (error) {
+      console.warn('PWA service worker unavailable:', error);
+    });
+  });
+}
+</script>
+</body>
+</html>
