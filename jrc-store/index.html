@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JRC Store App</title>
+<meta name="theme-color" content="#07090a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JRC Store App">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<meta name="claude:search" content="A draft app-store style storefront for an independent game maker, JRC Gaming Industry / 3dPrinting Store: bottom tabs for Home, Games, Engine and Tools, Search and More; a featured banner; a featured carousel, category chips, curated top lists, rows of items with icons, categories and Get or Coming soon buttons; and a detail page for each item with art, screenshots, description and details. Items: Legends of the Eternal Sea (out now on Roblox), Primal Survival (free to play), JRC Gaming Engine (free), 3D prints (coming soon) and a next game with a Buy spot. Buyers under 18 need a parent or guardian to pay. No payments. Dark theme with neon green and a green crown logo. Also known as a game launcher, storefront or app store page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090a;--bg2:#0d1311;--panel:#121a16;--panel2:#18231d;--ink:#eef4ef;--mute:#9fb0a5;--rule:#1f2d25;--green:#3dff8b;--gold:#ffd23f;--orange:#ff8a3d;--sea:#5fd4ff;--rose:#ff7aa8;--r:18px;--side:240px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Chakra Petch",Inter,system-ui,sans-serif;line-height:1.1;margin:0;font-weight:700}
+p{margin:0}
+a{color:var(--green)}
+button{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:10px}
+.soon{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#ffe48a;background:rgba(255,210,63,.1);border:1px solid rgba(255,210,63,.35);border-radius:999px;padding:2px 10px;line-height:1.6;white-space:nowrap}
+.soon::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* Shell */
+.draft{background:var(--gold);color:#16130a;font-size:13px;font-weight:700;padding:6px 14px;text-align:center}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(7,9,10,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);border:0;background:none;padding:0;cursor:pointer}
+.brand img{width:42px;height:42px;border-radius:11px;border:1px solid #2c4434;box-shadow:0 0 18px -4px rgba(61,255,139,.55)}
+.brand b{display:block;font-family:"Chakra Petch",sans-serif;font-size:20px;line-height:1;letter-spacing:1px}
+.brand small{display:block;font-size:12px;font-weight:700;color:var(--green);margin-top:3px}
+.topbar .title{margin-left:auto;font-weight:800;font-size:15px;color:var(--mute)}
+.layout{display:block}
+main{padding:18px max(16px,env(safe-area-inset-right,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));max-width:1100px;margin:0 auto}
+.view{display:none}
+.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}}
+
+/* Tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(9,12,11,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--rule);padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px))}
+.tabbar button{display:grid;justify-items:center;gap:3px;border:0;background:none;padding:6px 2px;min-height:48px;border-radius:12px;font-size:12px;font-weight:700;color:var(--mute);cursor:pointer}
+.tabbar svg{width:24px;height:24px}
+.tabbar button[aria-current="page"]{color:var(--green)}
+.tabbar button[aria-current="page"] svg{filter:drop-shadow(0 0 8px rgba(61,255,139,.5))}
+
+/* Page heads */
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 0 16px}
+.ph .date{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute)}
+.ph h1{font-size:clamp(30px,5vw,40px)}
+.row-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:28px 0 12px}
+.row-head h2{font-size:22px}
+.row-head .see{border:0;background:none;color:var(--green);font-weight:700;font-size:14px;cursor:pointer;padding:4px}
+
+/* Featured cards */
+.feature{position:relative;display:block;width:100%;text-align:left;border:0;padding:0;cursor:pointer;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#000;box-shadow:0 26px 60px -28px #000;color:var(--ink)}
+.feature .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,6,8,.96) 0%,rgba(4,6,8,.45) 42%,rgba(4,6,8,0) 70%)}
+.feature .kick{position:absolute;top:16px;left:18px;z-index:1;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.feature .fbody{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:18px;display:grid;gap:8px}
+.feature .ft{display:block;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:30px;line-height:1.02;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.feature p{color:#d6e0d9;font-size:14.5px}
+.feature .mini{display:flex;align-items:center;gap:12px;margin-top:6px}
+.features{display:grid;gap:14px}
+.fscroll{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:none}
+.fscroll::-webkit-scrollbar{display:none}
+.fscroll .feature{flex:0 0 86%;scroll-snap-align:center}
+
+/* App rows */
+.list{display:grid;gap:2px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:4px 14px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.item:last-child{border-bottom:0}
+.item .open{display:contents;cursor:pointer}
+.icon{width:64px;height:64px;border-radius:16px;overflow:hidden;flex:none;display:grid;place-items:center;border:1px solid rgba(255,255,255,.08);background:#0c0f0e}
+.icon img,.icon svg{width:100%;height:100%;object-fit:cover}
+.icon.big{width:104px;height:104px;border-radius:24px}
+.icon.print{background:radial-gradient(70% 70% at 50% 40%,rgba(255,138,61,.35),transparent 70%),#1a120c;color:var(--orange)}
+.icon.print svg{width:56%;height:56%}
+.icon.next{background:radial-gradient(70% 70% at 50% 40%,rgba(255,210,63,.35),transparent 70%),#15120a;color:var(--gold)}
+.icon.next svg{width:50%;height:50%}
+.meta b{display:block;font-size:16px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.chip{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;color:#cfe8d8;background:rgba(61,255,139,.08);border:1px solid rgba(61,255,139,.2)}
+.chip.gold{color:#f3e3a8;background:rgba(255,210,63,.07);border-color:rgba(255,210,63,.22)}
+.chip.sea{color:#d3f1ff;background:rgba(95,212,255,.08);border-color:rgba(95,212,255,.25)}
+.chip.orange{color:#ffd4b5;background:rgba(255,138,61,.08);border-color:rgba(255,138,61,.25)}
+.get{position:relative;border:0;cursor:pointer;min-width:76px;height:34px;padding:0 14px;border-radius:999px;font-weight:800;font-size:13.5px;letter-spacing:.3px;background:var(--panel2);color:var(--green);box-shadow:inset 0 0 0 1px rgba(61,255,139,.25)}
+.get.soonb{color:#ffe48a;box-shadow:inset 0 0 0 1px rgba(255,210,63,.3);font-size:12px}
+.get.big{height:44px;min-width:140px;font-size:15px;background:var(--green);color:#03210e;box-shadow:none}
+.get.big.soonb{background:rgba(255,210,63,.14);color:#ffe48a;box-shadow:inset 0 0 0 1px rgba(255,210,63,.4)}
+.get::after{content:"";position:absolute;inset:-6px -4px}
+.note{font-size:13.5px;color:var(--gold);font-weight:600;margin-top:8px}
+.note:empty{display:none}
+
+/* Category tiles */
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cat{position:relative;border:0;cursor:pointer;text-align:left;border-radius:16px;padding:16px;min-height:86px;display:flex;align-items:flex-end;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:18px;color:#fff;overflow:hidden}
+.cat svg{position:absolute;right:-6px;top:-6px;width:64px;height:64px;opacity:.35}
+.cat.g{background:linear-gradient(135deg,#0f5b33,#0b2a1b)}
+.cat.s{background:linear-gradient(135deg,#4b2a7a,#c2417a)}
+.cat.o{background:linear-gradient(135deg,#7a3a12,#2a160a)}
+.cat.y{background:linear-gradient(135deg,#6b5612,#221b06)}
+
+/* Info cards */
+.info{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:16px}
+.info h3{font-size:18px;margin-bottom:6px}
+.info p{color:var(--mute);font-size:14.5px}
+.age{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:14px;color:var(--ink);margin-top:10px}
+.b18{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:13px;color:var(--gold);border:2px solid var(--gold)}
+
+/* Search */
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:46px;border-radius:14px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:500 16px Inter,sans-serif;padding:0 14px 0 42px}
+.search svg{position:absolute;left:14px;top:13px;width:20px;height:20px;color:var(--mute)}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+
+/* More */
+.menu{display:grid;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.menu button,.menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left;color:var(--ink);font-weight:600;font-size:15.5px;text-decoration:none;cursor:pointer}
+.menu > :last-child{border-bottom:0}
+.menu .chev{color:var(--mute)}
+.sub{display:none}
+.sub.on{display:block}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--green);font-weight:700;font-size:15px;padding:6px 0;cursor:pointer;margin-bottom:6px}
+.post{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:16px;display:grid;gap:6px;margin-bottom:10px}
+.post .pm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;font-weight:700;color:var(--mute)}
+.post h3{font-size:18px}
+.post p{color:var(--mute);font-size:14.5px}
+.faq details{background:var(--panel);border:1px solid var(--rule);border-radius:14px;margin-bottom:8px}
+.faq summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--green);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 16px 14px;color:#d6e0d9;font-size:15px}
+.road{display:grid;gap:10px}
+.road .col{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:16px}
+.road h3{font-size:13px;font-family:Inter,sans-serif;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.road ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+.road .d h3{color:var(--green)}.road .u h3{color:var(--gold)}
+.road .d li::before{content:"✓ ";color:var(--green);font-weight:800}
+.road .u li::before{content:"○ ";color:var(--gold);font-weight:800}
+.policy h2{font-size:26px}
+.policy h3{font-size:17px;margin:20px 0 8px;color:var(--green)}
+.policy ul{margin:0;padding-left:1.2em;display:grid;gap:8px;color:#d6e0d9;font-size:15px}
+.policy p{color:#d6e0d9;font-size:15px}
+.policy .updated{color:var(--mute);font-size:13.5px;margin-top:4px}
+.policy .psum{margin:14px 0 6px;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--rule)}
+.policy .phead{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.draftpill{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#221b02;background:var(--gold);border-radius:6px;padding:3px 8px}
+.policy .sec-title{font-size:26px}
+
+/* Detail sheet */
+.sheet{position:fixed;inset:0;z-index:40;overscroll-behavior:contain;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden;-webkit-overflow-scrolling:touch}
+.sheet.open{transform:none;visibility:visible}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+.sheet .hero{position:relative;aspect-ratio:16/10;max-height:56vh;width:100%;overflow:hidden;background:#000}
+.sheet .hero > img,.sheet .hero > svg{width:100%;height:100%;object-fit:cover}
+.sheet .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,rgba(7,9,10,.2) 45%,rgba(7,9,10,0) 70%)}
+.sheet .close{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:rgba(10,14,12,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.sheet .hnote{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top,0px));z-index:2;font-size:11.5px;font-weight:700;background:rgba(10,6,20,.6);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:3px 9px}
+.sheet .inner{max-width:900px;margin:-56px auto 0;position:relative;z-index:2;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.dhead{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:end}
+.dhead h2{font-size:clamp(26px,5vw,36px)}
+.dhead .dev{color:var(--mute);font-size:14px;margin-top:4px}
+.dact{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -16px 0;padding:0 16px 6px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{margin:0;flex:0 0 82%;max-width:520px;scroll-snap-align:start;border-radius:16px;overflow:hidden;border:1px solid var(--rule);background:var(--panel)}
+.strip img,.strip svg{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.strip figcaption{font-size:12.5px;color:var(--mute);padding:7px 10px}
+.strip .ph{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;color:#d8c27a;font-size:13px;font-weight:600;background:radial-gradient(70% 70% at 50% 45%,rgba(255,210,63,.12),transparent 70%),#14110a}
+.dsec{margin-top:24px}
+.dsec h3{font-size:19px;margin-bottom:10px}
+.dsec p{color:#d6e0d9;font-size:15.5px}
+.dsec ul.fl{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.dsec ul.fl li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.dsec ul.fl li::before{content:"";flex:none;margin-top:.5em;width:8px;height:8px;border-radius:2px;background:var(--acc,var(--green));transform:rotate(45deg)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.stats div{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px 4px;text-align:center}
+.stats dt{font-family:"Chakra Petch",sans-serif;font-size:22px;font-weight:700;color:var(--acc,var(--green));line-height:1}
+.stats dd{margin:3px 0 0;font-size:12px;color:var(--mute)}
+table.det{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+table.det th{text-align:left;color:var(--mute);font-weight:600;padding:11px 14px;width:38%;vertical-align:top;border-bottom:1px solid var(--rule)}
+table.det td{padding:11px 14px;border-bottom:1px solid var(--rule)}
+table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px;display:grid;gap:6px}
+.card b{font-size:15px}
+.card span{color:var(--mute);font-size:13.5px}
+.buyspot{background:#120f07;border:1px solid #3a3215;border-radius:16px;padding:14px;display:grid;gap:10px;margin-top:16px}
+.buyspot .amt{font-family:"Chakra Petch",sans-serif;font-size:20px;font-weight:700;color:var(--gold)}
+
+/* Store-style extras */
+.carousel{position:relative}
+.fscroll{position:relative}
+.cdots{display:flex;justify-content:center;gap:7px;margin-top:10px}
+.cdots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#33463a;cursor:pointer;transition:width .2s}
+.cdots button[aria-current="true"]{width:22px;background:var(--green)}
+.catchips{display:flex;gap:8px;overflow-x:auto;margin:18px -16px 0;padding:2px 16px 4px;scrollbar-width:none}
+.catchips::-webkit-scrollbar{display:none}
+.catchips button{flex:none;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font-weight:700;font-size:14px;border-radius:999px;padding:8px 14px;cursor:pointer}
+.catchips button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#03210e}
+.charts{display:grid;gap:0}
+.hint{font-size:12.5px;color:var(--mute);font-weight:600}
+.item.rk{grid-template-columns:22px 64px minmax(0,1fr) auto}
+.rank{font-family:"Chakra Petch",sans-serif;font-size:20px;font-weight:700;color:var(--mute);text-align:center}
+.getwrap{display:grid;justify-items:center;gap:3px}
+.getwrap small{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}
+.istrip{display:flex;gap:0;overflow-x:auto;margin:16px -16px 0;padding:0 16px;scrollbar-width:none;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.istrip::-webkit-scrollbar{display:none}
+.istrip div{flex:none;min-width:116px;padding:12px 14px;text-align:center;border-right:1px solid var(--rule)}
+.istrip div:last-child{border-right:0}
+.istrip small{display:block;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--mute)}
+.istrip b{display:block;font-size:14px;margin-top:3px;white-space:nowrap}
+.wn{display:grid;gap:10px}
+.wn div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
+.wn small{font-size:12px;font-weight:800;color:var(--acc,var(--green));letter-spacing:.5px}
+.wn p{margin-top:3px;font-size:14.5px}
+/* Tablet */
+@media(min-width:641px) and (max-width:899px){
+  main{padding-left:24px;padding-right:24px}
+  .fscroll{margin-inline:-24px;padding-inline:24px}
+  .fscroll .feature{flex-basis:62%;aspect-ratio:4/3}
+  .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .list.two{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  .charts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+  .road{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip figure{flex-basis:60%}
+  .sheet .hero{aspect-ratio:2/1}
+  .catchips{margin-inline:-24px;padding-inline:24px}
+}
+/* Desktop: side bar */
+@media(min-width:900px){
+  .tabbar{top:0;bottom:0;right:auto;width:var(--side);grid-template-columns:none;grid-auto-rows:min-content;gap:4px;padding:86px 12px 20px;border-top:0;border-right:1px solid var(--rule)}
+  .tabbar button{grid-template-columns:24px 1fr;justify-items:start;align-items:center;gap:12px;font-size:15px;padding:11px 12px}
+  .tabbar button[aria-current="page"]{background:var(--panel2)}
+  .topbar{padding-left:20px}
+  .layout{padding-left:var(--side)}
+  main{padding:26px 32px 60px}
+  .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fscroll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0}
+  .fscroll .feature{aspect-ratio:3/4}
+  .feature{aspect-ratio:16/10}
+  .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .list.two{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+  .list.two .item:nth-last-child(2):nth-child(odd){border-bottom:0}
+  .road{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .charts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  .home-fs .feature{aspect-ratio:3/4}
+  .catchips{margin-inline:0;padding-inline:0}
+  .cdots{display:none}
+  .istrip{margin-inline:0}
+  .sheet{left:var(--side)}
+  .sheet .hero{aspect-ratio:21/9}
+  .strip figure{flex-basis:46%}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1250"/><stop offset=".45" stop-color="#c2417a"/><stop offset=".75" stop-color="#ff8a4c"/><stop offset="1" stop-color="#ffc46b"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8705a"/><stop offset=".18" stop-color="#7a3a7a"/><stop offset="1" stop-color="#0b1d3a"/></linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6cf"/><stop offset=".55" stop-color="#ffd36b"/><stop offset="1" stop-color="#ff9a4c" stop-opacity="0"/></radialGradient>
+    <symbol id="seaart" viewBox="0 0 1600 900">
+      <rect width="1600" height="560" fill="url(#sky)"/>
+      <g fill="#fff" opacity=".7"><circle cx="160" cy="80" r="2"/><circle cx="420" cy="40" r="1.6"/><circle cx="700" cy="110" r="1.4"/><circle cx="1180" cy="60" r="2"/><circle cx="1420" cy="130" r="1.5"/><circle cx="980" cy="30" r="1.2"/></g>
+      <circle cx="980" cy="500" r="230" fill="url(#sun)"/>
+      <circle cx="980" cy="520" r="120" fill="#ffe08a"/>
+      <path d="M0 470 Q200 430 380 462 T760 470 L760 560 L0 560Z" fill="#4a1f5c" opacity=".55"/>
+      <path d="M1180 480 Q1320 440 1600 470 L1600 560 L1180 560Z" fill="#4a1f5c" opacity=".5"/>
+      <rect y="556" width="1600" height="344" fill="url(#sea)"/>
+      <g fill="#ffd98a" opacity=".75"><rect x="900" y="580" width="160" height="5" rx="2.5"/><rect x="870" y="610" width="220" height="5" rx="2.5"/><rect x="920" y="645" width="120" height="4" rx="2"/><rect x="850" y="690" width="260" height="4" rx="2"/><rect x="935" y="740" width="90" height="4" rx="2"/></g>
+      <g fill="#fff" opacity=".12"><rect x="120" y="640" width="260" height="3"/><rect x="1260" y="700" width="220" height="3"/><rect x="420" y="780" width="300" height="3"/></g>
+      <path d="M140 640 Q300 560 520 590 Q620 600 700 640 Z" fill="#1a0f22"/>
+      <path d="M140 640 Q330 612 700 640 L700 652 L140 652 Z" fill="#2b1a33"/>
+      <g stroke="#1a0f22" stroke-width="9" fill="none" stroke-linecap="round"><path d="M330 600 Q322 520 344 450"/><path d="M450 600 Q470 530 456 480"/></g>
+      <g fill="#1a0f22"><path d="M344 450 q-70 -6 -110 30 q60 -16 110 -22z"/><path d="M344 450 q60 -34 120 -10 q-64 -6 -120 18z"/><path d="M344 450 q-20 -50 -70 -66 q36 34 62 72z"/><path d="M344 450 q34 -46 90 -48 q-50 18 -82 56z"/><path d="M456 480 q-56 -16 -96 10 q50 -6 96 -4z"/><path d="M456 480 q50 -30 104 -14 q-56 0 -104 20z"/><path d="M456 480 q16 -44 58 -56 q-30 30 -50 62z"/></g>
+      <g fill="#1a0f22"><path d="M1240 610 h160 l-24 26 h-112z"/><rect x="1318" y="480" width="5" height="130"/><path d="M1323 488 q70 40 72 112 h-72z"/><path d="M1318 500 q-54 40 -56 100 h56z"/><path d="M1323 476 l28 8 l-28 8z" fill="#c2417a"/></g>
+      <g stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none"><path d="M1236 640 q20 8 40 0 t40 0 t40 0 t40 0 t40 0"/></g>
+    </symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5 M12 12v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 3a5 5 0 0 0-5 5c3 0 5-2 5-5zm0 0v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dino" viewBox="0 0 24 24"><path d="M4 20v-4c0-3 2-5 5-5h3V7c0-2 1.5-4 4-4h2c1.5 0 2 1 2 2v2h-3v3c0 4-2 7-6 8v2M9 20v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M4 3h16v18H4Z M4 7h16 M10 7v3l2 2 2-2V7 M8 18h8 M9 18l1-4h4l1 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-learn" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5Z M6 11v5c3 2.5 9 2.5 12 0v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-forge" viewBox="0 0 24 24"><path d="M3 9h12l-2 4H7Z M9 13v4 M5 21h8 M7 17h4 M15 9l6-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 17l5-4 4 3 3-2 6 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="t-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="t-games" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.2 2L14 13h-4l-1.8 2A3 3 0 0 1 3 13v-1a4 4 0 0 1 4-4zM8 10v4M6 12h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></symbol>
+  <symbol id="t-tools" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5l-8.4 8.4a2.1 2.1 0 0 1-3-3zM6 3l3 3-3 3-3-3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="t-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="t-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="t-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<header class="topbar">
+  <button class="brand" type="button" data-tab="home" aria-label="JRC Store App, home" title="JRC Store App"><img src="icon-192.png" width="192" height="192" alt=""><span style="text-align:left"><b>JRC STORE APP</b><small>Games · Engine · 3D prints</small></span></button>
+  <span class="title" id="ttl">Home</span>
+</header>
+<div class="draft">Play on Roblox now. Downloads and payments are coming soon.</div>
+
+<nav class="tabbar" aria-label="Store tabs">
+  <button type="button" data-tab="home" aria-current="page"><svg aria-hidden="true"><use href="#t-home"/></svg>Home</button>
+  <button type="button" data-tab="games"><svg aria-hidden="true"><use href="#t-games"/></svg>Games</button>
+  <button type="button" data-tab="tools"><svg aria-hidden="true"><use href="#t-tools"/></svg>Engine &amp; Tools</button>
+  <button type="button" data-tab="search"><svg aria-hidden="true"><use href="#t-search"/></svg>Search</button>
+  <button type="button" data-tab="more"><svg aria-hidden="true"><use href="#t-more"/></svg>More</button>
+</nav>
+
+<div class="layout">
+<main>
+
+<!-- HOME -->
+<section class="view on" id="v-home" aria-label="Home">
+  <div class="ph"><div><p class="date">Featured today</p><h1>JRC Store</h1></div></div>
+  <div class="carousel"><div class="fscroll" id="home-features"></div><div class="cdots" id="cdots"></div></div>
+  <div class="catchips" id="catchips" role="toolbar" aria-label="Filter by category">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="games" aria-pressed="false">Games</button>
+    <button type="button" data-f="tools" aria-pressed="false">Engine &amp; Tools</button>
+    <button type="button" data-f="roblox" aria-pressed="false">Roblox</button>
+    <button type="button" data-f="free" aria-pressed="false">Free</button>
+    <button type="button" data-f="soon" aria-pressed="false">Coming soon</button>
+  </div>
+  <div class="row-head"><h2 id="home-list-title">Everything in the store</h2><button class="see" type="button" data-tab="search">See all</button></div>
+  <div class="list two" id="home-list"></div>
+  <div class="charts">
+    <div><div class="row-head"><h2>JRC top picks</h2><span class="hint">Picked by JRC</span></div><div class="list" id="top-picks"></div></div>
+    <div><div class="row-head"><h2>Free to get</h2><span class="hint">No cost</span></div><div class="list" id="top-free"></div></div>
+  </div>
+  <div class="row-head"><h2>Browse</h2></div>
+  <div class="cats">
+    <button class="cat s" type="button" data-tab="games"><svg aria-hidden="true"><use href="#t-games"/></svg>Games</button>
+    <button class="cat g" type="button" data-tab="tools"><svg aria-hidden="true"><use href="#t-tools"/></svg>Engine &amp; Tools</button>
+    <button class="cat o" type="button" data-open="prints"><svg aria-hidden="true"><use href="#i-print"/></svg>3D prints</button>
+    <button class="cat y" type="button" data-more="news"><svg aria-hidden="true"><use href="#t-spark"/></svg>News</button>
+  </div>
+  <div class="row-head"><h2>Good to know</h2></div>
+  <div class="info">
+    <h3>Free to start</h3>
+    <p>JRC Gaming Engine is free, and Primal Survival is free to play, with some in-game items that cost money.</p>
+    <p class="age"><span class="b18" aria-hidden="true">18</span><span>If you're under 18, a parent or guardian has to pay for anything that costs money.</span></p>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section class="view" id="v-games" aria-label="Games">
+  <div class="ph"><div><p class="date">Games</p><h1>Games</h1></div></div>
+  <div class="fscroll" id="games-features"></div>
+  <div class="row-head"><h2>All games</h2></div>
+  <div class="list" id="games-list"></div>
+</section>
+
+<!-- TOOLS -->
+<section class="view" id="v-tools" aria-label="Engine and tools">
+  <div class="ph"><div><p class="date">Make your own games</p><h1>Engine &amp; Tools</h1></div></div>
+  <div class="features" id="tools-features"></div>
+  <div class="row-head"><h2>Engine &amp; tools</h2></div>
+  <div class="list" id="tools-list"></div>
+  <div class="row-head"><h2>Built into the engine</h2></div>
+  <div class="cards">
+    <div class="card"><b>JRC AI helper</b><span>An optional assistant powered by Claude that can read and write your scenes and scripts, once you add your own Claude API key.</span></div>
+    <div class="card"><b>JRC Forge</b><span>Turn words or a picture into a 3D model, keep your models in one place, and rig and animate them.</span></div>
+    <div class="card"><b>Lua scripting</b><span>Write your game in Lua, with built-in saving and loading of player progress.</span></div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section class="view" id="v-search" aria-label="Search">
+  <div class="ph"><div><p class="date">Find something</p><h1>Search</h1></div></div>
+  <label class="search"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the store</span><svg aria-hidden="true"><use href="#t-search"/></svg><input id="q" type="search" placeholder="Games, engine, prints…" autocomplete="off" enterkeyhint="search"></label>
+  <div class="list" id="search-list"></div>
+  <p class="empty" id="search-empty" hidden>Nothing matches that yet.</p>
+</section>
+
+<!-- MORE -->
+<section class="view" id="v-more" aria-label="More">
+  <div class="sub on" id="m-menu">
+    <div class="ph"><div><p class="date">JRC Gaming Industry</p><h1>More</h1></div></div>
+    <div class="menu">
+      <button type="button" data-more="app">Get the JRC Store app <span class="chev">›</span></button>
+      <button type="button" data-more="news">News and updates <span class="chev">›</span></button>
+      <button type="button" data-more="roadmap">Primal Survival roadmap <span class="chev">›</span></button>
+      <button type="button" data-more="how">How buying works <span class="chev">›</span></button>
+      <button type="button" data-more="faq">Questions and answers <span class="chev">›</span></button>
+      <button type="button" data-more="about">About JRC <span class="chev">›</span></button>
+      <button type="button" data-more="privacy">Privacy policy <span class="chev">›</span></button>
+    </div>
+  </div>
+
+  <div class="sub" id="m-app">
+    <button class="back" type="button" data-more="menu">‹ More</button>
+    <div style="display:flex;align-items:center;gap:14px;margin:6px 0 16px"><img src="icon-192.png" width="192" height="192" alt="" style="width:72px;height:72px;border-radius:18px;border:1px solid #2c4434"><div><h1 style="font-size:28px">JRC Store app</h1><p style="color:var(--mute);font-size:14px">Keep the store one tap away.</p></div></div>
+    <div class="cards">
+      <div class="card"><b>iPhone and iPad</b><span>Open the store in Safari, tap Share, then tap Add to Home Screen.</span></div>
+      <div class="card"><b>Android</b><span>Open the store in Chrome, tap the menu, then tap Add to Home screen.</span></div>
+      <div class="card"><b>Windows and Mac</b><span>A downloadable JRC Store app for computers is <span class="soon">Coming soon</span></span></div>
+    </div>
+  </div>
+
+  <div class="sub" id="m-news">
+    <button class="back" type="button" data-more="menu">‹ More</button>
+    <div class="ph"><h1>News and updates</h1></div>
+    <article class="post"><p class="pm"><span class="chip sea">Eternal Sea</span><span class="chip sea">Out now</span></p><h3>Legends of the Eternal Sea is out on Roblox</h3><p>Our anime-style sea adventure is out now. Look it up on Roblox to play.</p></article>
+    <article class="post"><p class="pm"><time datetime="2026-12-22">Dec 22, 2026</time><span class="chip sea">Eternal Sea</span></p><h3>Legends of the Eternal Sea comes first</h3><p>Our new anime-style sea adventure for Roblox is now the main project. Primal Survival is paused and will come back after it.</p></article>
+    <article class="post"><p class="pm"><time datetime="2026-12-19">Dec 19, 2026</time><span class="chip">Store</span></p><h3>The JRC store is here</h3><p>Games, JRC Gaming Engine and 3D prints, all in one place.</p></article>
+    <article class="post"><p class="pm"><time datetime="2026-12-17">Dec 17, 2026</time><span class="chip gold">Primal Survival</span></p><h3>Realistic moves added</h3><p>Players can now jump, fall, land, crouch, climb, carry, gather, eat and drink with new animations. Creatures sniff, eat, drink, stalk, swing their tails, and fall asleep and get up when knocked out.</p></article>
+    <article class="post"><p class="pm"><span class="chip gold">Primal Survival</span><span class="chip sea">In testing</span></p><h3>Living World</h3><p>Birds sit in the treetops and fly off when you come close, small animals like Dodos run from big hunters, and footprints slowly fade. Still in a test copy.</p></article>
+    <article class="post"><p class="pm"><time datetime="2026-12-15">Dec 15, 2026</time><span class="chip gold">Primal Survival</span></p><h3>Town places rebuilt</h3><p>39 models for JRC City, Montshop, EDE City, the Mansion and Heaven were rebuilt.</p></article>
+    <article class="post"><p class="pm"><time datetime="2026-12-12">Dec 12, 2026</time><span class="chip">Engine</span></p><h3>Faster and brighter</h3><p>JRC Gaming Engine gained automatic exposure and automatic detail levels, so scenes draw faster.</p></article>
+  </div>
+
+  <div class="sub" id="m-roadmap">
+    <button class="back" type="button" data-more="menu">‹ More</button>
+    <div class="ph"><h1>Primal Survival roadmap</h1></div>
+    <p style="color:var(--mute);margin-bottom:14px">What's in the game so far and what's coming next. Work picks up again after Legends of the Eternal Sea. No dates yet.</p>
+    <div class="road">
+      <div class="col d"><h3>Done</h3><ul><li>Wild island with zones to discover</li><li>Gathering, crafting, food and water</li><li>Taming, riding and breeding dinosaurs</li><li>Boss Book of 60 bosses</li><li>Kingdom building and raids</li><li>Portals to cities and seven planets</li><li>102 skills, seasons and world events</li><li>Realistic moves for players and creatures</li><li>Saving your game</li></ul></div>
+      <div class="col u"><h3>Coming</h3><ul><li>Living World (in testing)</li><li>Swimming</li><li>Rifle aim and reload moves</li><li>New moves for four-legged creatures, dragons and the ptera</li><li>A new lobby</li><li>Smaller, faster downloads</li><li>Online play</li></ul></div>
+    </div>
+  </div>
+
+  <div class="sub" id="m-how">
+    <button class="back" type="button" data-more="menu">‹ More</button>
+    <div class="ph"><h1>How buying works</h1></div>
+    <div class="cards">
+      <div class="card"><b>1. Pick it</b><span>Choose a game, the engine or a print.</span></div>
+      <div class="card"><b>2. Pay if it costs</b><span>For anything paid, card payment is handled by the download store service.</span></div>
+      <div class="card"><b>3. Get it</b><span>Games and the engine arrive as a download link.</span></div>
+    </div>
+    <p class="age"><span class="b18" aria-hidden="true">18</span><span>If you're under 18, a parent or guardian has to pay for anything that costs money.</span></p>
+    <p style="margin-top:12px;color:var(--mute);font-size:14px"><span class="soon">Coming soon</span> Checkout and downloads will open here once a download store service is set up.</p>
+  </div>
+
+  <div class="sub faq" id="m-faq">
+    <button class="back" type="button" data-more="menu">‹ More</button>
+    <div class="ph"><h1>Questions and answers</h1></div>
+    <details><summary>What is Legends of the Eternal Sea?</summary><p>Our anime-style sea adventure, made by Jose and Raziel Galvan. It's out now on Roblox.</p></details>
+    <details><summary>Is JRC Gaming Engine free?</summary><p>Yes. The engine is free to download once downloads open.</p></details>
+    <details><summary>Is Primal Survival free?</summary><p>Yes, it's free to play. Some in-game items cost money.</p></details>
+    <details><summary>Which devices does it run on?</summary><p>JRC Gaming Engine is planned for all devices. Primal Survival plays in JRC Gaming Engine and in a web browser on Windows and Mac. Legends of the Eternal Sea plays on Roblox.</p></details>
+    <details><summary>I'm under 18. Can I buy things?</summary><p>If you're under 18, a parent or guardian has to pay for anything that costs money, including anything from the lobby shops.</p></details>
+    <details><summary>When can I download?</summary><p>Downloads and checkout open once a download store service is set up. There's no date yet.</p></details>
+    <details><summary>Do I need an account?</summary><p>No. The engine has no accounts, and Primal Survival has no accounts yet.</p></details>
+    <details><summary>When will 3D prints be available?</summary><p>3D prints are coming soon.</p></details>
+    <details><summary>How do I contact JRC?</summary><p>A contact email is coming soon.</p></details>
+  </div>
+
+  <div class="sub" id="m-about">
+    <button class="back" type="button" data-more="menu">‹ More</button>
+    <div style="display:flex;align-items:center;gap:14px;margin:6px 0 16px"><img src="jrc-logo.png" width="300" height="300" alt="" style="width:72px;height:72px;border-radius:18px;border:1px solid #2c4434"><h1 style="font-size:30px">About JRC Gaming Industry</h1></div>
+    <div class="info" style="display:grid;gap:12px">
+      <p style="color:#d6e0d9">JRC Gaming Industry is an independent maker of games, game tools and 3D prints, all under one crown.</p>
+      <p style="color:#d6e0d9">It started with JRC Gaming Engine and one goal: to be the easiest engine for beginners to learn and get help with. The engine is built to be all in one, with an AI helper, a model maker and Lua scripting in a single app.</p>
+      <p style="color:#d6e0d9">Primal Survival is the first game made with it: a realistic 3D survival world of dinosaurs, bosses, kingdoms and far-off places, built and tested one step at a time, with realistic animation as the goal.</p>
+      <p style="color:#d6e0d9">Now JRC is bringing its worlds to Roblox too, starting with Legends of the Eternal Sea.</p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--mute);font-size:14px"><span class="soon">Coming soon</span> More of the JRC story.</p>
+    </div>
+  </div>
+
+  <div class="sub policy" id="m-privacy">
+    <button class="back" type="button" data-more="menu">‹ More</button>
+    
+    <div class="phead">
+      <h2 class="sec-title" style="margin:0">Privacy policy</h2>
+      <span class="draftpill">Draft for review</span>
+    </div>
+    <p class="updated">Last updated: December 19, 2026</p>
+    <p class="psum">The short version: this store page doesn't ask for or collect anything about you. JRC Gaming Engine and Primal Survival keep your projects and saves on your own device.</p>
+
+    <h3>This store page</h3>
+    <ul>
+      <li>There are no accounts, sign-ups, forms or checkout on this page, so it doesn't ask for your name, email or card details.</li>
+      <li>We don't use ads, analytics or tracking cookies on this page.</li>
+      <li>The page loads its fonts from Google Fonts. As with any web request, Google can see your device's internet address when the fonts load.</li>
+      <li>The service that hosts this page may keep basic technical logs, as most websites do.</li>
+    </ul>
+
+    <h3>JRC Gaming Engine</h3>
+    <ul>
+      <li>Your projects, including scenes, scripts, pictures and sounds, are saved on your own device and stay there unless you copy or share them yourself.</li>
+      <li>The engine has no accounts, no analytics, no advertising and no tracking.</li>
+      <li>JRC AI is optional. It only works after you add your own Claude API key from Anthropic. When you message it, your message and the project details it needs go straight from your device to Anthropic, which handles them under <a href="https://www.anthropic.com/legal/privacy">its own privacy policy</a>. Your key stays on your device and is only sent to Anthropic.</li>
+      <li>JRC Forge's Words to 3D and Picture to 3D send the words or picture you give them to online 3D-model services to make the model.</li>
+    </ul>
+
+    <h3>Primal Survival</h3>
+    <ul>
+      <li>Your game progress is saved on your own device.</li>
+      <li>The game has no accounts or online play yet. If that changes, this policy will be updated first.</li>
+    </ul>
+
+    <h3>Payments</h3>
+    <ul>
+      <li>Nothing can be bought on this store yet.</li>
+      <li>When paid items or games open, payments will be handled by a payment service. It takes your card details on its own secure page, under its own privacy policy, and JRC won't receive your full card number.</li>
+    </ul>
+
+    <h3>Children</h3>
+    <ul>
+      <li>We don't knowingly collect personal information from anyone, including children.</li>
+      <li>If you're under 18, a parent or guardian has to pay for anything that costs money.</li>
+      <li>JRC AI needs an Anthropic API key, and Anthropic sets its own age rules. Parents can simply not add a key, and the engine then works without sending anything.</li>
+    </ul>
+
+    <h3>Changes</h3>
+    <p>If this policy changes, the new version will be posted here with a new date.</p>
+
+    <h3>Contact</h3>
+    <p>Questions about this policy or the store? A contact email for JRC Gaming Industry is coming soon.</p>
+  
+  </div>
+</section>
+
+</main>
+</div>
+
+<!-- DETAIL SHEET -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="d-title">
+  <button class="close" type="button" id="close" aria-label="Close">×</button>
+  <div id="d-body"></div>
+</div>
+
+<template id="printer-art"><svg class="printer2" viewBox="0 0 460 340" role="img" aria-label="Drawing of a 3D printer printing a small figure">
+        <defs>
+          <linearGradient id="fr2" x1="0" x2="1"><stop offset="0" stop-color="#2a2420"/><stop offset="1" stop-color="#1b1714"/></linearGradient>
+          <linearGradient id="pr2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb070"/><stop offset="1" stop-color="#ff7a2e"/></linearGradient>
+        </defs>
+        <ellipse cx="230" cy="318" rx="190" ry="14" fill="#000" opacity=".5"/>
+        <rect x="60" y="30" width="340" height="280" rx="16" fill="url(#fr2)" stroke="#3b302a" stroke-width="2"/>
+        <rect x="80" y="52" width="300" height="208" rx="8" fill="#0f0c0a"/>
+        <rect x="80" y="52" width="300" height="208" rx="8" fill="none" stroke="#2e2520"/>
+        <rect x="96" y="88" width="268" height="10" rx="5" fill="#4a3c33"/>
+        <rect x="190" y="74" width="62" height="40" rx="6" fill="#5a4a3f"/>
+        <rect x="196" y="74" width="50" height="6" rx="3" fill="#7a665a"/>
+        <polygon points="214,114 228,114 221,128" fill="#c8b6a8"/>
+        <path d="M221 128 L221 150" stroke="#ff8a3d" stroke-width="2" stroke-dasharray="3 3"/>
+        <rect x="140" y="228" width="180" height="16" rx="3" fill="#6b5546"/>
+        <rect x="140" y="228" width="180" height="5" rx="2" fill="#8a7060"/>
+        <path d="M196 228 L198 198 Q200 182 210 176 L212 160 Q216 150 226 152 Q236 154 236 166 L232 176 Q244 184 244 200 L246 228 Z" fill="url(#pr2)"/>
+        <path d="M226 152 Q236 154 236 166 L232 176 Q244 184 244 200 L246 228 L234 228 L232 200 Q230 186 224 178 Z" fill="#c85a1c" opacity=".55"/>
+        <g stroke="#ffcf9e" stroke-width="1" opacity=".35"><path d="M198 210 H244"/><path d="M199 196 H243"/><path d="M204 184 H238"/><path d="M212 168 H234"/></g>
+        <rect x="96" y="272" width="120" height="24" rx="5" fill="#0f0c0a"/>
+        <rect x="104" y="279" width="64" height="10" rx="2" fill="#ff8a3d" opacity=".85"/>
+        <circle cx="352" cy="284" r="11" fill="#3b302a"/><circle cx="352" cy="284" r="5" fill="#ff8a3d"/>
+      </svg></template>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const seaSvg = (cls = "", label = "") => `<svg class="${cls}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><use href="#seaart"/></svg>`;
+  const seaIcon = `<svg viewBox="880 380 360 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#seaart"/></svg>`;
+  const U18 = "If you're under 18, a parent or guardian has to pay for anything that costs money.";
+
+  const items = {
+    eternal: {
+      name: "Legends of the Eternal Sea", kind: "games", cat: "Game · Adventure", acc: "var(--sea)",
+      chips: [["Roblox","sea"],["Anime style","sea"],["Out now","sea"]],
+      icon: seaIcon, btn: "play", btnText: "Play", bigText: "Play on Roblox", note: "Opening Roblox. Pick Legends of the Eternal Sea from the results.", link: "https://www.roblox.com/discover/?Keyword=Legends%20of%20the%20Eternal%20Sea", price: "On Roblox", platform: "Roblox",
+      whatsnew: [["Out now","Legends of the Eternal Sea is out on Roblox."],["Dec 22, 2026","Now JRC's main project, made by Jose and Raziel Galvan."]],
+      dev: "Jose and Raziel Galvan · JRC Gaming Industry",
+      tagline: "Out now on Roblox. Set sail from a sunset starter island across seven seas and thirteen worlds.",
+      hero: () => seaSvg("", "Drawing of a sunset over the sea, with a palm island and a sailing ship"), heroNote: "Concept art",
+      shots: [[null, "Game screenshots coming soon"]], 
+      about: "An anime-style sea adventure on Roblox. Start on a sunset island, sail the seas, find fruits and relics, trade with other players, and choose your path.",
+      list: ["Begin your journey on a sunset starter island","Seven seas to sail","Thirteen worlds to explore, with JRC City in the middle","Fruits and relics to find","Trade with other players","PvP battles","Choose the Heavenly path or the Demonic path","A real anime look"],
+      details: [["Developers","Jose and Raziel Galvan"],["Studio","JRC Gaming Industry"],["Platform","Roblox"],["Status","Out now on Roblox"],["Ratings","No ratings yet"]]
+    },
+    primal: {
+      name: "Primal Survival", kind: "games", cat: "Game · Survival", acc: "var(--gold)",
+      chips: [["Free to play","gold"],["Dinosaurs","gold"],["In development",""]],
+      icon: `<img src="primal-cover.png" width="630" height="500" alt="" style="object-position:30% 50%">`, btn: "soon", btnText: "Get", bigText: "Get · Coming soon", note: "The download isn't set up yet.", price: "Free", platform: "JRC Engine · Web",
+      whatsnew: [["Dec 17, 2026","Realistic moves for players and creatures: jump, climb, carry, gather, eat and drink, plus creatures that sniff, stalk and fall asleep."],["Dec 15, 2026","39 models for JRC City, Montshop, EDE City, the Mansion and Heaven were rebuilt."],["In testing","Living World: birds in the treetops, small animals that run from hunters, and fading footprints."]],
+      dev: "JRC Gaming Industry · made in JRC Gaming Engine",
+      tagline: "Start with nothing on a wild island, gather and craft, then tame, ride and breed dinosaurs.",
+      hero: () => `<img src="primal-cover.png" width="630" height="500" alt="Primal Survival cover: a player stands on a grassy island facing a glowing gold chest and a glowing purple chest.">`,
+      shots: [["shot-plains.jpg","Sunny Plains in summer","Primal Survival: the player in black and neon green armour stands in a forest in Sunny Plains."],["shot-garage.jpg","Changing wheels in the Montshop garage","Primal Survival: inside the Montshop garage, a truck sits on a lift."],["shot-montshop.jpg","Montshop, Tires and Mechanic","Primal Survival: the Montshop building in the city, with lifted trucks out front."],[null,"New screenshots of the realistic moves coming soon"]],
+      stats: [["60","bosses"],["102","skills"],["7","planets"],["7","main characters"]],
+      about: "A realistic 3D survival game. Start with nothing on a wild island, gather and craft, then tame, ride and breed dinosaurs. Free to play, with some in-game items that cost money. Work on Primal Survival continues after Legends of the Eternal Sea.",
+      age: "If you're under 18, a parent or guardian has to pay for in-game items, including anything from the lobby shops.",
+      list: ["A wild island with zones to discover, from Sunny Plains to Ash Volcano","Gather, craft tools and weapons, and watch health, stamina, food and water","Tame dinosaurs with tranquilizer arrows and food, then ride them","Breeding, eggs, mutations and evolution for your tamed creatures","Four tameable boss Rexes and a Boss Book of 60 bosses across six lands","Build a kingdom with walls, towers and guards, and defend it from raids","Portals to JRC City, Montshop, Castle Mansion, Heaven and seven planets","Seasons, weather and world events, plus 102 skills to learn","7 main characters, including Joseperez6528, Edgar and Female MC"],
+      details: [["Developer","JRC Gaming Industry"],["Price","Free to play, with in-game purchases"],["Plays in","JRC Gaming Engine, or a web browser on Windows and Mac"],["Status","In development"],["Download",'<span class="soon">Coming soon</span>']],
+      trailer: true
+    },
+    engine: {
+      name: "JRC Gaming Engine", kind: "tools", cat: "Engine · Game maker", acc: "var(--green)",
+      chips: [["Free",""],["Made for beginners",""],["3D",""]],
+      icon: `<img src="jrc-logo.png" width="300" height="300" alt="">`, btn: "soon", btnText: "Get", bigText: "Get · Coming soon", note: "The download isn't set up yet.", price: "Free", platform: "All devices (planned)",
+      whatsnew: [["Dec 12, 2026","Automatic exposure and automatic detail levels, so scenes draw faster."]],
+      dev: "JRC Gaming Industry",
+      tagline: "The easiest engine for beginners to learn and get help with.",
+      hero: () => `<img src="engine-town.jpg" width="1898" height="1072" alt="JRC Gaming Engine editor showing a town scene with brick buildings, a road, street lamps and a fountain.">`,
+      shots: [["engine-town.jpg","A town scene in the editor","JRC Gaming Engine editor showing a town scene."],["engine-orb.jpg","Orb Collector, built in the editor","JRC Gaming Engine editor showing Orb Collector, a walled arena with crates and glowing orbs."],["engine-materials.jpg","Materials like wood, brick, marble and gold","JRC Gaming Engine running a scene of material samples."]],
+      about: "One app to build 3D games, with an AI helper and a model maker built in. Build 3D games with Lua scripting, realistic lighting and your projects kept on your own device.",
+      cards: [["Made for beginners","Built to be the easiest engine to learn and get help with."],["JRC AI helper","An optional assistant powered by Claude that can read and write your scenes and scripts. It works once you add your own Claude API key."],["JRC Forge","Turn words or a picture into a 3D model, keep your models in one place, and rig and animate them."],["Lua scripting","Write your game in Lua, with built-in saving and loading of player progress."],["Realistic lighting","Bounced light, light shafts, height fog, reflections and automatic exposure."],["Private by design","No accounts, ads or tracking. Your projects stay on your own device."]],
+      details: [["Developer","JRC Gaming Industry"],["Price","Free"],["Devices","Planned for all devices"],["Account","None needed"],["Download",'<span class="soon">Coming soon</span>']]
+    },
+    prints: {
+      name: "3D prints", kind: "tools", cat: "3D printing · Made by JRC", acc: "var(--orange)",
+      chips: [["3D printing","orange"],["Coming soon",""]],
+      icon: `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-print"/></svg>`, iconCls: "print", btn: "soon", btnText: "Soon", bigText: "Order · Coming soon", note: "Checkout isn't set up yet, so nothing was bought.", price: "Coming soon", platform: "3D prints",
+      dev: "JRC Gaming Industry",
+      tagline: "Prints made by JRC are on the way.",
+      hero: () => `<div style="width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 45%,rgba(255,138,61,.2),transparent 70%),#0e0b09">${document.getElementById("printer-art").innerHTML.replace('class="printer2"','style="width:min(60%,360px);height:auto"')}</div>`,
+      shots: [[null,"First print coming soon"],[null,"Second print coming soon"],[null,"Third print coming soon"],[null,"Custom prints coming soon"]],
+      about: "3D printed pieces made by JRC. The first prints, with photos, sizes and prices, are coming soon.",
+      details: [["Maker","JRC Gaming Industry"],["Items",'<span class="soon">Coming soon</span>'],["Prices",'<span class="soon">Coming soon</span>']]
+    },
+    next: {
+      name: "Next JRC game", kind: "games", cat: "Game · Coming soon", acc: "var(--gold)",
+      chips: [["Coming soon",""]],
+      icon: `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#t-spark"/></svg>`, iconCls: "next", btn: "soon", btnText: "Soon", bigText: "Buy · Coming soon", note: "Buying isn't open yet, so nothing was bought.", price: "Coming soon", platform: "Coming soon",
+      dev: "JRC Gaming Industry",
+      tagline: "More JRC games will show up here as they're ready.",
+      hero: () => `<div style="width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 45%,rgba(255,210,63,.18),transparent 70%),#0d0b06;color:var(--gold)"><svg viewBox="0 0 24 24" style="width:22%;height:auto" aria-hidden="true"><use href="#t-spark"/></svg></div>`,
+      shots: [],
+      about: "More JRC games will show up here as they're ready.",
+      buyspot: true,
+      details: [["Developer","JRC Gaming Industry"],["Price",'<span class="soon">Coming soon</span>']]
+    }
+  };
+  const order = ["eternal","primal","engine","prints","next"];
+
+  const row = id => {
+    const it = items[id];
+    return `<div class="item"><span class="icon ${it.iconCls||""}">${it.icon}</span>
+      <div class="meta" role="button" tabindex="0" data-open="${id}"><b>${esc(it.name)}</b><span>${esc(it.cat)}</span><span class="chips">${it.chips.map(([t,c]) => `<span class="chip ${c}">${esc(t)}</span>`).join("")}</span></div>
+      <span class="getwrap"><button class="get ${["Get","Play"].includes(it.btnText)?"":"soonb"}" type="button" data-open="${id}" aria-label="${esc(it.name)}: ${esc(it.btnText)}">${esc(it.btnText)}</button><small>${esc(it.price)}</small></span></div>`;
+  };
+  const ranked = (id, n) => row(id).replace('<div class="item">', `<div class="item rk"><span class="rank">${n}</span>`);
+  const feature = (id, kick) => {
+    const it = items[id];
+    const art = id === "eternal" ? seaSvg("art") : it.hero().replace("<img ", '<img class="art" ');
+    return `<button class="feature" type="button" data-open="${id}">${art}<span class="kick">${esc(kick)}</span><span class="fbody"><span class="ft">${esc(it.name)}</span><p>${esc(it.tagline)}</p><span class="mini"><span class="icon" style="width:44px;height:44px;border-radius:12px">${it.icon}</span><span class="chips" style="margin:0">${it.chips.slice(0,2).map(([t,c]) => `<span class="chip ${c}">${esc(t)}</span>`).join("")}</span></span></span></button>`;
+  };
+
+  const $ = id => document.getElementById(id);
+  $("home-features").innerHTML = feature("eternal","Out now on Roblox") + feature("engine","Free engine") + feature("primal","Free to play");
+  const filt = { all: () => true, games: k => items[k].kind === "games", tools: k => items[k].kind === "tools", roblox: k => items[k].platform === "Roblox", free: k => items[k].price === "Free", soon: k => items[k].price === "Coming soon" };
+  const fname = { all: "Everything in the store", games: "Games", tools: "Engine & Tools", roblox: "On Roblox", free: "Free", soon: "Coming soon" };
+  const drawHome = f => { $("home-list").innerHTML = order.filter(filt[f]).map(row).join(""); $("home-list-title").textContent = fname[f]; };
+  drawHome("all");
+  document.querySelectorAll("#catchips button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#catchips button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    drawHome(b.dataset.f);
+  }));
+  $("top-picks").innerHTML = ["eternal","engine","primal"].map((k, i) => ranked(k, i + 1)).join("");
+  $("top-free").innerHTML = ["engine","primal"].map((k, i) => ranked(k, i + 1)).join("");
+  // Carousel dots + auto-advance
+  const fs = $("home-features"), cards = [...fs.children], dots = $("cdots");
+  dots.innerHTML = cards.map((_, i) => `<button type="button" aria-label="Show featured item ${i + 1}"></button>`).join("");
+  const dbtn = [...dots.children];
+  const markDot = () => { const i = Math.round(fs.scrollLeft / (cards[0].offsetWidth + 12)); dbtn.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false")); return i; };
+  dbtn.forEach((d, i) => d.addEventListener("click", () => fs.scrollTo({ left: cards[i].offsetLeft - 16, behavior: "smooth" })));
+  fs.addEventListener("scroll", markDot, { passive: true }); markDot();
+  if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    setInterval(() => { if (!$("v-home").classList.contains("on") || fs.matches(":hover") || fs.scrollWidth <= fs.clientWidth + 4) return; const i = (markDot() + 1) % cards.length; fs.scrollTo({ left: cards[i].offsetLeft - 16, behavior: "smooth" }); }, 6000);
+  }
+  $("games-features").innerHTML = feature("eternal","Out now on Roblox") + feature("primal","Free to play") + feature("next","Coming soon");
+  $("games-list").innerHTML = order.filter(k => items[k].kind === "games").map(row).join("");
+  $("tools-features").innerHTML = feature("engine","Free for beginners") + feature("prints","3D printing");
+  $("tools-list").innerHTML = order.filter(k => items[k].kind === "tools").map(row).join("");
+
+  // Search (filters on this page only; nothing is sent anywhere)
+  const q = $("q");
+  const runSearch = () => {
+    const t = q.value.trim().toLowerCase();
+    const hits = order.filter(k => { const it = items[k]; return !t || [it.name, it.cat, it.tagline, ...(it.chips||[]).map(c=>c[0])].join(" ").toLowerCase().includes(t); });
+    $("search-list").innerHTML = hits.map(row).join("");
+    $("search-list").hidden = !hits.length; $("search-empty").hidden = !!hits.length;
+  };
+  q.addEventListener("input", runSearch); runSearch();
+
+  // Address: stays inside the store page, never leaves it
+  const setHash = h => { try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (e) {} };
+  // Tabs
+  const titles = {home:"Home",games:"Games",tools:"Engine & Tools",search:"Search",more:"More"};
+  const showTab = (t, push = true) => {
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t));
+    document.querySelectorAll(".tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false"));
+    $("ttl").textContent = titles[t];
+    if (t !== "more") showMore("menu");
+    scrollTo(0, 0);
+    if (push) setHash(t === "home" ? "" : "jrc-" + t);
+  };
+  const showMore = m => {
+    document.querySelectorAll("#v-more .sub").forEach(x => x.classList.toggle("on", x.id === "m-" + m));
+  };
+
+  // Detail sheet
+  const sheet = $("sheet");
+  let lastFocus = null;
+  const openItem = id => {
+    const it = items[id]; if (!it) return;
+    const shots = (it.shots||[]).map(([src, cap, alt]) => src
+      ? `<figure><img src="${src}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`
+      : `<figure><div class="ph"><span><svg viewBox="0 0 24 24" style="width:28px;height:28px;color:var(--gold)" aria-hidden="true"><use href="#i-photo"/></svg><br>${esc(cap)}</span></div></figure>`).join("");
+    $("d-body").innerHTML = `
+      <div class="hero">${it.hero()}${it.heroNote ? `<span class="hnote">${esc(it.heroNote)}</span>` : ""}</div>
+      <div class="inner" style="--acc:${it.acc}">
+        <div class="dhead"><span class="icon big ${it.iconCls||""}">${it.icon}</span>
+          <div><h2 id="d-title">${esc(it.name)}</h2><p class="dev">${esc(it.dev)}</p>
+            <div class="dact">${it.link ? `<a class="get big" style="display:inline-grid;place-items:center;text-decoration:none" href="${it.link}" target="_blank" rel="noopener" data-note>${esc(it.bigText)}</a>` : `<button class="get big ${["Get","Play"].includes(it.btnText)?"":"soonb"}" type="button" data-note>${esc(it.bigText)}</button>`}</div>
+          </div></div>
+        <p class="note" role="status" id="d-note"></p>
+        <div class="istrip">
+          <div><small>Ratings</small><b>No ratings yet</b></div>
+          <div><small>Price</small><b>${esc(it.price)}</b></div>
+          <div><small>Platform</small><b>${esc(it.platform)}</b></div>
+          <div><small>Category</small><b>${esc(it.cat.split(" · ")[0])}</b></div>
+          <div><small>Developer</small><b>${esc(it.dev.split(" · ")[0])}</b></div>
+        </div>
+        <div class="chips" style="margin-top:12px">${it.chips.map(([t,c]) => `<span class="chip ${c}">${esc(t)}</span>`).join("")}</div>
+        ${it.stats ? `<dl class="stats">${it.stats.map(([n,l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>` : ""}
+        ${shots ? `<div class="strip" aria-label="Screenshots">${shots}</div>` : ""}
+        ${it.trailer ? `<div class="dsec"><h3>Gameplay trailer</h3><p>A gameplay video will play here once the new animations are in. <span class="soon">Coming soon</span></p></div>` : ""}
+        ${it.whatsnew ? `<div class="dsec"><h3>What's new</h3><div class="wn">${it.whatsnew.map(([d,t]) => `<div><small>${esc(d)}</small><p>${esc(t)}</p></div>`).join("")}</div></div>` : ""}
+        <div class="dsec"><h3>About</h3><p>${esc(it.about)}</p>${it.age ? `<p class="age"><span class="b18" aria-hidden="true">18</span><span>${esc(it.age)}</span></p>` : ""}</div>
+        ${it.buyspot ? `<div class="buyspot"><span class="amt">Price: coming soon</span><p style="color:var(--mute);font-size:14px">Payments will be handled securely by a payment service when the game launches.</p><p class="age" style="margin:0"><span class="b18" aria-hidden="true">18</span><span>If you're under 18, a parent or guardian has to pay for this game.</span></p></div>` : ""}
+        ${it.list ? `<div class="dsec"><h3>What's inside</h3><ul class="fl">${it.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+        ${it.cards ? `<div class="dsec"><h3>Features</h3><div class="cards">${it.cards.map(([t,d]) => `<div class="card"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("")}</div></div>` : ""}
+        <div class="dsec"><h3>Details</h3><table class="det">${it.details.map(([k,v]) => `<tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join("")}</table></div>
+      </div>`;
+    $("d-body").querySelector("[data-note]").addEventListener("click", () => { $("d-note").textContent = it.note; });
+    lastFocus = document.activeElement;
+    sheet.classList.add("open"); sheet.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    $("close").focus();
+    setHash("jrc-item-" + id);
+  };
+  const closeItem = () => {
+    sheet.classList.remove("open"); document.body.style.overflow = "";
+    const t = document.querySelector('.tabbar button[aria-current="page"]').dataset.tab;
+    setHash(t === "home" ? "" : "jrc-" + t);
+    if (lastFocus) lastFocus.focus();
+  };
+  $("close").addEventListener("click", closeItem);
+  addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("open")) closeItem(); });
+
+  // Clicks
+  document.addEventListener("click", e => {
+    const o = e.target.closest("[data-open]"); if (o) { openItem(o.dataset.open); return; }
+    const t = e.target.closest("[data-tab]"); if (t) { e.preventDefault(); showTab(t.dataset.tab); return; }
+    const m = e.target.closest("[data-more]"); if (m) { if (!$("v-more").classList.contains("on")) showTab("more"); showMore(m.dataset.more); scrollTo(0,0); }
+  });
+  document.addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches('[role="button"][data-open]')) { e.preventDefault(); openItem(e.target.dataset.open); }
+  });
+
+  // Start from the address
+  const h = location.hash.slice(1).replace(/^jrc-/, "");
+  if (h.startsWith("item-")) openItem(h.slice(5));
+  else if (titles[h] && h !== "home") showTab(h, false);
+}
+</script>
+</body>
+</html>
