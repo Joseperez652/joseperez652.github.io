@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>JRC Store App</title>
+<title>JRC Store App | Games, JRC Gaming Engine and 3D prints</title>
+<meta name="description" content="JRC Store App is the home of JRC Gaming Industry: Legends of the Eternal Sea on Roblox, Primal Survival, the free JRC Gaming Engine and 3D prints.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://joseperez652.github.io/jrc-store/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JRC Store App">
+<meta property="og:title" content="JRC Store App">
+<meta property="og:description" content="JRC Store App is the home of JRC Gaming Industry: Legends of the Eternal Sea on Roblox, Primal Survival, the free JRC Gaming Engine and 3D prints.">
+<meta property="og:url" content="https://joseperez652.github.io/jrc-store/">
+<meta property="og:image" content="https://joseperez652.github.io/jrc-store/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"JRC Store App","alternateName":"JRC Store","url":"https://joseperez652.github.io/jrc-store/"}</script>
 <meta name="theme-color" content="#07090a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -88,7 +98,7 @@ main{padding:18px max(16px,env(safe-area-inset-right,0px)) calc(96px + env(safe-
 .icon.next{background:radial-gradient(70% 70% at 50% 40%,rgba(255,210,63,.35),transparent 70%),#15120a;color:var(--gold)}
 .icon.next svg{width:50%;height:50%}
 .meta b{display:block;font-size:16px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta>span:not(.chips){display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
 .chip{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;color:#cfe8d8;background:rgba(61,255,139,.08);border:1px solid rgba(61,255,139,.2)}
 .chip.gold{color:#f3e3a8;background:rgba(255,210,63,.07);border-color:rgba(255,210,63,.22)}
@@ -244,7 +254,8 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   .tabbar{top:0;bottom:0;right:auto;width:var(--side);grid-template-columns:none;grid-auto-rows:min-content;gap:4px;padding:86px 12px 20px;border-top:0;border-right:1px solid var(--rule)}
   .tabbar button{grid-template-columns:24px 1fr;justify-items:start;align-items:center;gap:12px;font-size:15px;padding:11px 12px}
   .tabbar button[aria-current="page"]{background:var(--panel2)}
-  .topbar{padding-left:20px}
+  .topbar{padding-left:20px;z-index:31}
+  .draft{padding-left:calc(var(--side) + 14px)}
   .layout{padding-left:var(--side)}
   main{padding:26px 32px 60px}
   .features{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -412,7 +423,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
     <div class="cards">
       <div class="card"><b>iPhone and iPad</b><span>Open the store in Safari, tap Share, then tap Add to Home Screen.</span></div>
       <div class="card"><b>Android</b><span>Open the store in Chrome, tap the menu, then tap Add to Home screen.</span></div>
-      <div class="card"><b>Windows and Mac</b><span>A downloadable JRC Store app for computers is <span class="soon">Coming soon</span></span></div>
+      <div class="card"><b>Windows and Mac</b><span>In Chrome or Edge, open the menu and choose to install this page as an app. In Safari on a Mac, choose File, then Add to Dock.</span></div>
     </div>
   </div>
 
@@ -567,7 +578,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
 {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const seaSvg = (cls = "", label = "") => `<svg class="${cls}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><use href="#seaart"/></svg>`;
-  const seaIcon = `<svg viewBox="880 380 360 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#seaart"/></svg>`;
+  const seaIcon = `<svg viewBox="880 380 360 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#seaart" width="1600" height="900"/></svg>`;
   const U18 = "If you're under 18, a parent or guardian has to pay for anything that costs money.";
 
   const items = {
