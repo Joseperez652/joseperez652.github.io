@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>JRC Gaming Engine</title>
+<title>JRC Gaming Engine | Free 3D game maker</title>
+<meta name="description" content="Free 3D game maker for beginners. Build, script and play your own 3D games right in your browser, with no download and no account.">
+<link rel="canonical" href="https://joseperez652.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JRC Gaming Engine">
+<meta property="og:title" content="JRC Gaming Engine: free 3D game maker">
+<meta property="og:description" content="Free 3D game maker for beginners. Build, script and play your own 3D games right in your browser, with no download and no account.">
+<meta property="og:url" content="https://joseperez652.github.io/">
+<meta property="og:image" content="https://joseperez652.github.io/jrc-store/engine-town.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"JRC Gaming Engine","alternateName":"JRC Engine","url":"https://joseperez652.github.io/"}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -18,6 +28,7 @@
   #loading { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center;
              justify-content: center; gap: 12px; padding: 24px; box-sizing: border-box; text-align: center;
              color: #b7ffc5; background: #090b0a; font: 16px system-ui, sans-serif; }
+  #loading a { color: #3dff8b; }
   #error { max-width: 620px; color: #ff9a86; white-space: pre-wrap; }
   #jrc-keyboard { position: fixed; z-index: -1; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0;
                   border: 0; opacity: 0; font-size: 16px; }
@@ -26,7 +37,9 @@
 <body>
 <canvas id="canvas" tabindex="0" aria-label="JRC Gaming Engine editor"></canvas>
 <textarea id="jrc-keyboard" autocomplete="off" autocapitalize="off" spellcheck="false" aria-hidden="true"></textarea>
-<div id="loading"><strong id="status">Starting JRC Gaming Engine…</strong><div id="error"></div></div>
+<div id="loading"><strong id="status">Starting JRC Gaming Engine…</strong><div id="error"></div>
+  <div>Free 3D game maker for beginners. <a href="engine/">How to start</a> · <a href="jrc-store/">JRC Store</a></div>
+  <noscript>JRC Gaming Engine needs JavaScript. Turn it on in your browser settings, then reload.</noscript></div>
 <script src="project-import.js?v=editor-5"></script>
 <script src="asset-loader.js?v=editor-5"></script>
 <script src="jrceditor.js?v=editor-5"></script>

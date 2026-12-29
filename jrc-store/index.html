@@ -12,7 +12,8 @@
 <meta property="og:title" content="JRC Store App">
 <meta property="og:description" content="JRC Store App is the home of JRC Gaming Industry: Legends of the Eternal Sea on Roblox, Primal Survival, the free JRC Gaming Engine and 3D prints.">
 <meta property="og:url" content="https://joseperez652.github.io/jrc-store/">
-<meta property="og:image" content="https://joseperez652.github.io/jrc-store/icon-512.png">
+<meta property="og:image" content="https://joseperez652.github.io/jrc-store/engine-town.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"JRC Store App","alternateName":"JRC Store","url":"https://joseperez652.github.io/jrc-store/"}</script>
 <meta name="theme-color" content="#07090a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -43,6 +44,7 @@ img{max-width:100%;display:block}
 
 /* Shell */
 .draft{background:var(--gold);color:#16130a;font-size:13px;font-weight:700;padding:6px 14px;text-align:center}
+.draft a{color:inherit}
 .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(7,9,10,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);border:0;background:none;padding:0;cursor:pointer}
 .brand img{width:42px;height:42px;border-radius:11px;border:1px solid #2c4434;box-shadow:0 0 18px -4px rgba(61,255,139,.55)}
@@ -326,7 +328,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   <button class="brand" type="button" data-tab="home" aria-label="JRC Store App, home" title="JRC Store App"><img src="icon-192.png" width="192" height="192" alt=""><span style="text-align:left"><b>JRC STORE APP</b><small>Games · Engine · 3D prints</small></span></button>
   <span class="title" id="ttl">Home</span>
 </header>
-<div class="draft">Play on Roblox now. Downloads and payments are coming soon.</div>
+<div class="draft"><a href="../engine/">JRC Gaming Engine is free and opens in your browser</a>. Downloads and payments are coming soon.</div>
 
 <nav class="tabbar" aria-label="Store tabs">
   <button type="button" data-tab="home" aria-current="page"><svg aria-hidden="true"><use href="#t-home"/></svg>Home</button>
@@ -407,6 +409,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   <div class="sub on" id="m-menu">
     <div class="ph"><div><p class="date">JRC Gaming Industry</p><h1>More</h1></div></div>
     <div class="menu">
+      <a href="../engine/">JRC Gaming Engine: how to start <span class="chev">›</span></a>
       <button type="button" data-more="app">Get the JRC Store app <span class="chev">›</span></button>
       <button type="button" data-more="news">News and updates <span class="chev">›</span></button>
       <button type="button" data-more="roadmap">Primal Survival roadmap <span class="chev">›</span></button>
@@ -430,6 +433,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   <div class="sub" id="m-news">
     <button class="back" type="button" data-more="menu">‹ More</button>
     <div class="ph"><h1>News and updates</h1></div>
+    <article class="post"><p class="pm"><time datetime="2026-12-28">Dec 28, 2026</time><span class="chip">Engine</span></p><h3>Open JRC Gaming Engine from the store</h3><p>The engine opens in your browser, and a <a href="../engine/">new beginner page</a> shows how to make a first game.</p></article>
     <article class="post"><p class="pm"><span class="chip sea">Eternal Sea</span><span class="chip sea">Out now</span></p><h3>Legends of the Eternal Sea is out on Roblox</h3><p>Our anime-style sea adventure is out now. Look it up on Roblox to play.</p></article>
     <article class="post"><p class="pm"><time datetime="2026-12-22">Dec 22, 2026</time><span class="chip sea">Eternal Sea</span></p><h3>Legends of the Eternal Sea comes first</h3><p>Our new anime-style sea adventure for Roblox is now the main project. Primal Survival is paused and will come back after it.</p></article>
     <article class="post"><p class="pm"><time datetime="2026-12-19">Dec 19, 2026</time><span class="chip">Store</span></p><h3>The JRC store is here</h3><p>Games, JRC Gaming Engine and 3D prints, all in one place.</p></article>
@@ -455,7 +459,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
     <div class="cards">
       <div class="card"><b>1. Pick it</b><span>Choose a game, the engine or a print.</span></div>
       <div class="card"><b>2. Pay if it costs</b><span>For anything paid, card payment is handled by the download store service.</span></div>
-      <div class="card"><b>3. Get it</b><span>Games and the engine arrive as a download link.</span></div>
+      <div class="card"><b>3. Get it</b><span>The engine opens in your browser. Games will arrive as a download link.</span></div>
     </div>
     <p class="age"><span class="b18" aria-hidden="true">18</span><span>If you're under 18, a parent or guardian has to pay for anything that costs money.</span></p>
     <p style="margin-top:12px;color:var(--mute);font-size:14px"><span class="soon">Coming soon</span> Checkout and downloads will open here once a download store service is set up.</p>
@@ -465,11 +469,11 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
     <button class="back" type="button" data-more="menu">‹ More</button>
     <div class="ph"><h1>Questions and answers</h1></div>
     <details><summary>What is Legends of the Eternal Sea?</summary><p>Our anime-style sea adventure, made by Jose and Raziel Galvan. It's out now on Roblox.</p></details>
-    <details><summary>Is JRC Gaming Engine free?</summary><p>Yes. The engine is free to download once downloads open.</p></details>
+    <details><summary>Is JRC Gaming Engine free?</summary><p>Yes. It <a href="../">opens in your browser</a> with nothing to download. New to it? See <a href="../engine/">how to start</a>. The Windows app is coming soon.</p></details>
     <details><summary>Is Primal Survival free?</summary><p>Yes, it's free to play. Some in-game items cost money.</p></details>
-    <details><summary>Which devices does it run on?</summary><p>JRC Gaming Engine is planned for all devices. Primal Survival plays in JRC Gaming Engine and in a web browser on Windows and Mac. Legends of the Eternal Sea plays on Roblox.</p></details>
+    <details><summary>Which devices does it run on?</summary><p>JRC Gaming Engine opens in a web browser, and a Windows app is coming soon. Primal Survival plays in JRC Gaming Engine and in a web browser on Windows and Mac. Legends of the Eternal Sea plays on Roblox.</p></details>
     <details><summary>I'm under 18. Can I buy things?</summary><p>If you're under 18, a parent or guardian has to pay for anything that costs money, including anything from the lobby shops.</p></details>
-    <details><summary>When can I download?</summary><p>Downloads and checkout open once a download store service is set up. There's no date yet.</p></details>
+    <details><summary>When can I download?</summary><p>You can open JRC Gaming Engine in your browser now. Downloads and checkout open once a download store service is set up. There's no date yet.</p></details>
     <details><summary>Do I need an account?</summary><p>No. The engine has no accounts, and Primal Survival has no accounts yet.</p></details>
     <details><summary>When will 3D prints be available?</summary><p>3D prints are coming soon.</p></details>
     <details><summary>How do I contact JRC?</summary><p>A contact email is coming soon.</p></details>
@@ -613,16 +617,16 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
     },
     engine: {
       name: "JRC Gaming Engine", kind: "tools", cat: "Engine · Game maker", acc: "var(--green)",
-      chips: [["Free",""],["Made for beginners",""],["3D",""]],
-      icon: `<img src="jrc-logo.png" width="300" height="300" alt="">`, btn: "soon", btnText: "Get", bigText: "Get · Coming soon", note: "The download isn't set up yet.", price: "Free", platform: "All devices (planned)",
-      whatsnew: [["Dec 12, 2026","Automatic exposure and automatic detail levels, so scenes draw faster."]],
+      chips: [["Free",""],["Opens in your browser",""],["Made for beginners",""],["3D",""]],
+      icon: `<img src="jrc-logo.png" width="300" height="300" alt="">`, btn: "play", btnText: "Open", bigText: "Open in your browser", note: "The engine opened in a new tab.", link: "../", guide: "../engine/", price: "Free", platform: "Web browser",
+      whatsnew: [["Dec 28, 2026","Open the engine from the store, with a new page that shows beginners how to start."],["Dec 12, 2026","Automatic exposure and automatic detail levels, so scenes draw faster."]],
       dev: "JRC Gaming Industry",
       tagline: "The easiest engine for beginners to learn and get help with.",
       hero: () => `<img src="engine-town.jpg" width="1898" height="1072" alt="JRC Gaming Engine editor showing a town scene with brick buildings, a road, street lamps and a fountain.">`,
       shots: [["engine-town.jpg","A town scene in the editor","JRC Gaming Engine editor showing a town scene."],["engine-orb.jpg","Orb Collector, built in the editor","JRC Gaming Engine editor showing Orb Collector, a walled arena with crates and glowing orbs."],["engine-materials.jpg","Materials like wood, brick, marble and gold","JRC Gaming Engine running a scene of material samples."]],
       about: "One app to build 3D games, with an AI helper and a model maker built in. Build 3D games with Lua scripting, realistic lighting and your projects kept on your own device.",
       cards: [["Made for beginners","Built to be the easiest engine to learn and get help with."],["JRC AI helper","An optional assistant powered by Claude that can read and write your scenes and scripts. It works once you add your own Claude API key."],["JRC Forge","Turn words or a picture into a 3D model, keep your models in one place, and rig and animate them."],["Lua scripting","Write your game in Lua, with built-in saving and loading of player progress."],["Realistic lighting","Bounced light, light shafts, height fog, reflections and automatic exposure."],["Private by design","No accounts, ads or tracking. Your projects stay on your own device."]],
-      details: [["Developer","JRC Gaming Industry"],["Price","Free"],["Devices","Planned for all devices"],["Account","None needed"],["Download",'<span class="soon">Coming soon</span>']]
+      details: [["Developer","JRC Gaming Industry"],["Price","Free"],["Works in","Web browser, nothing to download"],["Account","None needed"],["How to start",'<a href="../engine/">Beginner guide</a>'],["Windows app",'<span class="soon">Coming soon</span>']]
     },
     prints: {
       name: "3D prints", kind: "tools", cat: "3D printing · Made by JRC", acc: "var(--orange)",
@@ -654,7 +658,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
     const it = items[id];
     return `<div class="item"><span class="icon ${it.iconCls||""}">${it.icon}</span>
       <div class="meta" role="button" tabindex="0" data-open="${id}"><b>${esc(it.name)}</b><span>${esc(it.cat)}</span><span class="chips">${it.chips.map(([t,c]) => `<span class="chip ${c}">${esc(t)}</span>`).join("")}</span></div>
-      <span class="getwrap"><button class="get ${["Get","Play"].includes(it.btnText)?"":"soonb"}" type="button" data-open="${id}" aria-label="${esc(it.name)}: ${esc(it.btnText)}">${esc(it.btnText)}</button><small>${esc(it.price)}</small></span></div>`;
+      <span class="getwrap">${it.guide ? `<a class="get" style="display:inline-grid;place-items:center;text-decoration:none" href="${it.link}" target="_blank" rel="noopener" aria-label="${esc(it.name)}: ${esc(it.btnText)}">${esc(it.btnText)}</a>` : `<button class="get ${["Get","Play","Open"].includes(it.btnText)?"":"soonb"}" type="button" data-open="${id}" aria-label="${esc(it.name)}: ${esc(it.btnText)}">${esc(it.btnText)}</button>`}<small>${esc(it.price)}</small></span></div>`;
   };
   const ranked = (id, n) => row(id).replace('<div class="item">', `<div class="item rk"><span class="rank">${n}</span>`);
   const feature = (id, kick) => {
@@ -694,7 +698,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   const q = $("q");
   const runSearch = () => {
     const t = q.value.trim().toLowerCase();
-    const hits = order.filter(k => { const it = items[k]; return !t || [it.name, it.cat, it.tagline, ...(it.chips||[]).map(c=>c[0])].join(" ").toLowerCase().includes(t); });
+    const hits = order.filter(k => { const it = items[k]; if (!t) return true; const text = [it.name, it.cat, it.tagline, it.about, it.platform, it.price, ...(it.list||[]), ...(it.cards||[]).flat(), ...(it.chips||[]).map(c=>c[0])].join(" ").toLowerCase(); return t.split(/\s+/).every(w => text.includes(w)); });
     $("search-list").innerHTML = hits.map(row).join("");
     $("search-list").hidden = !hits.length; $("search-empty").hidden = !!hits.length;
   };
@@ -729,7 +733,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
       <div class="inner" style="--acc:${it.acc}">
         <div class="dhead"><span class="icon big ${it.iconCls||""}">${it.icon}</span>
           <div><h2 id="d-title">${esc(it.name)}</h2><p class="dev">${esc(it.dev)}</p>
-            <div class="dact">${it.link ? `<a class="get big" style="display:inline-grid;place-items:center;text-decoration:none" href="${it.link}" target="_blank" rel="noopener" data-note>${esc(it.bigText)}</a>` : `<button class="get big ${["Get","Play"].includes(it.btnText)?"":"soonb"}" type="button" data-note>${esc(it.bigText)}</button>`}</div>
+            <div class="dact">${it.link ? `<a class="get big" style="display:inline-grid;place-items:center;text-decoration:none" href="${it.link}" target="_blank" rel="noopener" data-note>${esc(it.bigText)}</a>` : `<button class="get big ${["Get","Play","Open"].includes(it.btnText)?"":"soonb"}" type="button" data-note>${esc(it.bigText)}</button>`}${it.guide ? ` <a style="display:inline-block;padding:10px 6px" href="${it.guide}">How to start</a>` : ""}</div>
           </div></div>
         <p class="note" role="status" id="d-note"></p>
         <div class="istrip">

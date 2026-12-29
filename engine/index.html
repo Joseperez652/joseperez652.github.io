@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JRC Gaming Engine | Free 3D game maker in your browser</title>
+<meta name="description" content="Make your own 3D games for free with JRC Gaming Engine. It opens in your browser with no download and no account. Made for beginners, with ready-made objects, physics and Lua scripting.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://joseperez652.github.io/engine/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JRC Gaming Engine">
+<meta property="og:title" content="JRC Gaming Engine: free 3D game maker in your browser">
+<meta property="og:description" content="Make your own 3D games for free. No download, no account, made for beginners.">
+<meta property="og:url" content="https://joseperez652.github.io/engine/">
+<meta property="og:image" content="https://joseperez652.github.io/jrc-store/engine-town.jpg">
+<meta property="og:image:alt" content="JRC Gaming Engine editor showing a town scene">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JRC Gaming Engine","alternateName":["JRC Engine","JRC Game Engine"],"applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","url":"https://joseperez652.github.io/engine/","image":"https://joseperez652.github.io/jrc-store/engine-town.jpg","description":"A free 3D game maker for beginners that opens in a web browser, with ready-made objects, physics and Lua scripting.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"JRC Gaming Industry","url":"https://joseperez652.github.io/jrc-store/"}}</script>
+<meta name="theme-color" content="#07090a">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#07090a;--panel:#121a16;--ink:#eef4ef;--mute:#a9b9af;--rule:#24352b;--green:#3dff8b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--green)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:16px;padding-bottom:16px}
+header img{width:40px;height:40px;border-radius:10px}
+header b{flex:1}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.1;margin:28px 0 14px;text-wrap:balance;max-width:16ch}
+h2{font-size:27px;line-height:1.2;margin:56px 0 16px}
+h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 14px;max-width:65ch}
+.mute{color:var(--mute)}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 12px}
+.btn{display:inline-block;padding:14px 24px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--green)}
+.btn.main{background:var(--green);color:#04140a}
+figure{margin:28px 0 0}
+img{max-width:100%;height:auto;display:block}
+figure img{border-radius:14px;border:1px solid var(--rule)}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.two p{margin:0;color:var(--mute)}
+.two figure{margin:0}
+ol.steps{padding-left:26px;margin:0}
+ol.steps li{margin-bottom:14px;max-width:65ch}
+ol.steps li::marker{color:var(--green);font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;overflow-x:auto;font-size:15px;line-height:1.5}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0;color:var(--mute)}
+footer{margin-top:64px;border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="../icon-192.png" width="192" height="192" alt=""><b>JRC Gaming Engine</b><a href="../jrc-store/">JRC Store</a></div></header>
+<main class="wrap">
+  <h1>Make your own 3D games for free</h1>
+  <p>JRC Gaming Engine is a 3D game maker built for beginners. It opens right in your browser, so there is nothing to download and no account to make.</p>
+  <div class="go"><a class="btn main" href="../">Open the engine</a><a class="btn" href="#start">Show me how to start</a></div>
+  <figure><img src="../jrc-store/engine-town.jpg" width="1898" height="1072" alt="JRC Gaming Engine editor on Windows showing a town with brick buildings, a road, street lamps and a fountain"><figcaption>The Realistic Town example in the Windows editor. The browser editor has a simpler layout on touch screens.</figcaption></figure>
+
+  <h2 id="start">Your first game in 5 steps</h2>
+  <p class="mute">These are the buttons you see on a touch screen. With a mouse, some of them sit in the menu bar at the top.</p>
+  <ol class="steps">
+    <li><a href="../">Open the engine</a> and press <b>Try the Example Game</b>. Press <b>Play</b> and collect the orbs, then press <b>Stop</b>.</li>
+    <li>Go back with <b>Menu &gt; Close Project</b>, then press <b>New Project</b> to start your own.</li>
+    <li>Press <b>Objects</b>, then <b>+ Add Object</b>. Open <b>Ready-Made</b> and pick a <b>First-Person Player</b> so you can walk around.</li>
+    <li>Add more from the same list, like crates, walls and coins.</li>
+    <li>Press <b>Play</b> to try it, and <b>Save</b> to keep it.</li>
+  </ol>
+
+  <h2>What you can do</h2>
+  <div class="two">
+    <div><h3>Start from ready-made pieces</h3><p>Players, coins, jump pads, crates, walls, lamps and water are ready to add.</p></div>
+    <div><h3>Use real physics</h3><p>Things fall, roll, stack and crash into each other.</p></div>
+    <div><h3>Write scripts in Lua</h3><p>Lua is a friendly language for beginners. The guide is inside the engine.</p></div>
+    <div><h3>Pick materials and sounds</h3><p>Wood, brick, marble, metal and more, plus a library of sound effects.</p></div>
+    <div><h3>Ask JRC AI for help</h3><p>This is optional. It needs your own Claude API key, and Anthropic charges a small amount for each message.</p></div>
+    <div><h3>Keep your work private</h3><p>No accounts, ads or tracking. Your projects stay on your own device.</p></div>
+  </div>
+
+  <h2>A script you can try</h2>
+  <p>Add a cube, give it a script and paste this in. The cube spins when you press Play.</p>
+  <pre><code>local spin_speed = 90 -- degrees per second
+
+function update(dt)
+    self:rotate(0, spin_speed * dt, 0)
+end</code></pre>
+
+  <h2>See it in action</h2>
+  <div class="two">
+    <figure><img src="../jrc-store/engine-orb.jpg" loading="lazy" alt="Orb Collector example open in the editor, a walled arena with crates and glowing orbs"><figcaption>Orb Collector, the example game</figcaption></figure>
+    <figure><img src="../jrc-store/engine-materials.jpg" loading="lazy" alt="Samples of wood, brick, marble and gold materials in JRC Gaming Engine"><figcaption>Some of the built-in materials</figcaption></figure>
+  </div>
+
+  <h2>What works where</h2>
+  <div class="scroll"><table>
+    <tr><th scope="col">Version</th><th scope="col">Status</th><th scope="col">What it does</th></tr>
+    <tr><td>Web browser</td><td>Open now, free</td><td>Build, script, play and save projects, and back them up as a ZIP</td></tr>
+    <tr><td>Windows app</td><td>Coming soon</td><td>All of that, plus turning a project into a finished game to share</td></tr>
+    <tr><td>Phone apps</td><td>In the works</td><td>For now, open the browser version on your phone</td></tr>
+  </table></div>
+
+  <h2>Questions</h2>
+  <details><summary>Is it really free?</summary><p>Yes. The engine costs nothing. Only the optional JRC AI helper costs money, and you pay Anthropic for that, not JRC. If you're under 18, ask a parent or guardian first.</p></details>
+  <details><summary>Do I need to know how to code?</summary><p>No. You can build a small game from ready-made pieces. Learn Lua when you want your own rules.</p></details>
+  <details><summary>Where are my projects saved?</summary><p>In your browser, on your device. Clearing your browser data deletes them, so use Export Project ZIP to keep a backup.</p></details>
+  <details><summary>Can I put it on my home screen?</summary><p>Yes. Open the engine first. On iPhone, use Safari, tap Share, then Add to Home Screen. On Android, use the Chrome menu.</p></details>
+  <details><summary>It won't open. What should I do?</summary><p>Reload the page, then try an up-to-date Chrome, Edge or Safari. The first visit takes longer because the engine has to load.</p></details>
+
+  <div class="go" style="margin-top:40px"><a class="btn main" href="../">Open the engine</a></div>
+</main>
+<footer><div class="wrap">Made by JRC Gaming Industry, with help from AI. <a href="../jrc-store/">Visit the JRC Store</a></div></footer>
+</body>
+</html>
