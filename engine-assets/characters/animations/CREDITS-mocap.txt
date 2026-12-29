@@ -1,0 +1,4 @@
+mocap_*.glb clips (walk, run, jump, punch, crawl, carry, limp, stretch, pickup)
+Motion data from the CMU Graphics Lab Motion Capture Database, http://mocap.cs.cmu.edu
+(created with funding from NSF EIA-0196217). Free to use, including in games; the raw data may not be resold.
+Converted to the Rocketbox skeleton by tools/cmu_to_clip.py (Primal Survival), 2026-12-18.

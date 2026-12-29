@@ -40,9 +40,9 @@
 <div id="loading"><strong id="status">Starting JRC Gaming Engine…</strong><div id="error"></div>
   <div>Free 3D game maker for beginners. <a href="engine/" target="_top">How to start</a> · <a href="jrc-store/" target="_top">JRC Store</a></div>
   <noscript>JRC Gaming Engine needs JavaScript. Turn it on in your browser settings, then reload.</noscript></div>
-<script src="project-import.js?v=editor-5"></script>
-<script src="asset-loader.js?v=editor-5"></script>
-<script src="jrceditor.js?v=editor-5"></script>
+<script src="project-import.js?v=editor-6"></script>
+<script src="asset-loader.js?v=editor-6"></script>
+<script src="jrceditor.js?v=editor-6"></script>
 <script>
 (function () {
   var status = document.getElementById('status');
@@ -69,7 +69,7 @@
   }
   createJRCEditor({
     canvas: canvas,
-    locateFile: function (file) { return file + '?v=editor-5'; },
+    locateFile: function (file) { return file + '?v=editor-6'; },
     print: function (text) { console.log(text); },
     printErr: function (text) { console.warn(text); },
     onAbort: function (reason) { window.jrcEditorError('The editor stopped: ' + reason); }

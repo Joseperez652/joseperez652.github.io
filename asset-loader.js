@@ -116,6 +116,8 @@
         return file === clean || file.indexOf(clean + '/') === 0;
       });
       if (!matches.length) throw new Error('No bundled browser assets match ' + clean + '.');
+      // Asking again for files that are already here must not make the engine look for them again.
+      if (matches.every(function (file) { return loaded.has(file); })) return;
       return Promise.all(matches.map(loadFile)).then(function () {
         var module = window.jrcEditorModule;
         if (!module) throw new Error('The editor is not ready to load engine assets.');
