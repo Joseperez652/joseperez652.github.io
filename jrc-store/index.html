@@ -137,7 +137,7 @@ main{padding:18px max(16px,env(safe-area-inset-right,0px)) calc(96px + env(safe-
 .b18{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:13px;color:var(--gold);border:2px solid var(--gold)}
 
 /* Search */
-.search{position:relative;margin-bottom:16px}
+.search{display:block;position:relative;margin-bottom:16px}
 .search input{width:100%;height:46px;border-radius:14px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:500 16px Inter,sans-serif;padding:0 14px 0 42px}
 .search svg{position:absolute;left:14px;top:13px;width:20px;height:20px;color:var(--mute)}
 .empty{color:var(--mute);text-align:center;padding:30px 10px}
@@ -283,6 +283,23 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   .sheet .hero{aspect-ratio:21/9}
   .strip figure{flex-basis:46%}
 }
+
+/* Wishlist, library, share, calm mode */
+.topbar .lib{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--rule);border-radius:14px;background:var(--panel);color:var(--ink);cursor:pointer;flex:none}
+.topbar .lib svg{width:22px;height:22px}
+.topbar .lib[aria-current="page"]{color:var(--green);border-color:var(--green)}
+.act{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.act svg{width:18px;height:18px;fill:none}
+.act[aria-pressed="true"]{color:var(--rose);border-color:var(--rose)}
+.act[aria-pressed="true"] svg{fill:currentColor}
+.sgs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.sgs button{border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font-weight:600;font-size:14px;cursor:pointer}
+.sortrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;color:var(--mute);font-size:14px}
+.sortrow select{min-height:44px;border-radius:12px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:600 16px Inter,sans-serif;padding:0 10px}
+.sw{color:var(--mute);font-size:14px}
+[aria-checked="true"] .sw{color:var(--green)}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+@media(max-width:360px){.topbar .title{display:none}.topbar .lib{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -327,12 +344,16 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   <symbol id="t-tools" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5l-8.4 8.4a2.1 2.1 0 0 1-3-3zM6 3l3 3-3 3-3-3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
   <symbol id="t-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
   <symbol id="t-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 6-8 11-8 11z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 5l5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="t-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></symbol>
 </defs></svg>
 
 <header class="topbar">
   <button class="brand" type="button" data-tab="home" aria-label="JRC Store App, home" title="JRC Store App"><img src="icon-192.png" width="192" height="192" alt=""><span style="text-align:left"><b>JRC STORE APP</b><small>Games · Engine · 3D prints</small></span></button>
   <span class="title" id="ttl">Home</span>
+  <button class="lib" type="button" data-tab="library" id="libbtn" aria-label="My library and wishlist" title="Library"><svg aria-hidden="true"><use href="#i-lib"/></svg></button>
 </header>
 <div class="draft"><a href="../" data-run>Open JRC Gaming Engine free, right here</a>. Downloads and payments are coming soon.</div>
 
@@ -406,8 +427,22 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
 <section class="view" id="v-search" aria-label="Search">
   <div class="ph"><div><p class="date">Find something</p><h1>Search</h1></div></div>
   <label class="search"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the store</span><svg aria-hidden="true"><use href="#t-search"/></svg><input id="q" type="search" placeholder="Games, engine, prints…" autocomplete="off" enterkeyhint="search"></label>
+  <div class="sgs" id="sgs" role="group" aria-label="Search suggestions"></div>
+  <div class="sortrow"><span id="s-count" role="status"></span><label>Sort <select id="sort"><option value="pick">JRC picks</option><option value="now">Ready to open first</option><option value="az">A to Z</option></select></label></div>
   <div class="list" id="search-list"></div>
   <p class="empty" id="search-empty" hidden>Nothing matches that yet.</p>
+</section>
+
+<!-- LIBRARY -->
+<section class="view" id="v-library" aria-label="Library">
+  <div class="ph"><div><p class="date">Saved on this device only</p><h1>Library</h1></div></div>
+  <div class="row-head"><h2>Opened from the store</h2></div>
+  <div class="list" id="lib-list"></div>
+  <p class="empty" id="lib-empty">Nothing here yet. Things you open from the store show up here.</p>
+  <div class="row-head"><h2>Wishlist</h2></div>
+  <div class="list" id="wish-list"></div>
+  <p class="empty" id="wish-empty">Nothing saved yet. Tap Wishlist on any item to keep it here.</p>
+  <button class="act" type="button" id="lib-clear" style="margin-top:22px">Clear library and wishlist</button>
 </section>
 
 <!-- MORE -->
@@ -415,6 +450,8 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   <div class="sub on" id="m-menu">
     <div class="ph"><div><p class="date">JRC Gaming Industry</p><h1>More</h1></div></div>
     <div class="menu">
+      <button type="button" data-tab="library">Library and wishlist <span class="chev">›</span></button>
+      <button type="button" role="switch" aria-checked="false" id="calm"><span>Calm mode<br><small style="color:var(--mute);font-weight:400">Turns off movement in the store. It doesn't change the games.</small></span><span class="sw" id="calm-t">Off</span></button>
       <a href="../engine/">JRC Gaming Engine: how to start <span class="chev">›</span></a>
       <button type="button" data-more="app">Get the JRC Store app <span class="chev">›</span></button>
       <button type="button" data-more="news">News and updates <span class="chev">›</span></button>
@@ -504,13 +541,14 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
       <h2 class="sec-title" style="margin:0">Privacy policy</h2>
       <span class="draftpill">Draft for review</span>
     </div>
-    <p class="updated">Last updated: December 19, 2026</p>
+    <p class="updated">Last updated: December 28, 2026</p>
     <p class="psum">The short version: this store page doesn't ask for or collect anything about you. JRC Gaming Engine and Primal Survival keep your projects and saves on your own device.</p>
 
     <h3>This store page</h3>
     <ul>
       <li>There are no accounts, sign-ups, forms or checkout on this page, so it doesn't ask for your name, email or card details.</li>
       <li>We don't use ads, analytics or tracking cookies on this page.</li>
+      <li>Your wishlist, library and Calm mode choice are saved only on your own device and are never sent to us. You can clear the lists on the Library page. Your device also keeps a copy of the store's pages so they open without internet.</li>
       <li>The page loads its fonts from Google Fonts. As with any web request, Google can see your device's internet address when the fonts load.</li>
       <li>The service that hosts this page may keep basic technical logs, as most websites do.</li>
     </ul>
@@ -607,6 +645,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
       shots: [[null, "Game screenshots coming soon"]], 
       about: "An anime-style sea adventure on Roblox. Start on a sunset island, sail the seas, find fruits and relics, trade with other players, and choose your path.",
       list: ["Begin your journey on a sunset starter island","Seven seas to sail","Thirteen worlds to explore, with JRC City in the middle","Fruits and relics to find","Trade with other players","PvP battles","Choose the Heavenly path or the Demonic path","A real anime look"],
+      safe: [["Age","See the age rating on its Roblox page"],["Flashing","Designed to avoid flashing. Not independently tested."],["Chat","Plays online with others. Roblox runs the chat and its parental controls."],["Purchases","Roblox shows the Robux price before you buy"]],
       details: [["Developers","Jose and Raziel Galvan"],["Studio","JRC Gaming Industry"],["Platform","Roblox"],["Status","Out now on Roblox"],["Ratings","No ratings yet"]]
     },
     primal: {
@@ -622,6 +661,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
       about: "A realistic 3D survival game. Start with nothing on a wild island, gather and craft, then tame, ride and breed dinosaurs. Free to play, with some in-game items that cost money. Work on Primal Survival continues after Legends of the Eternal Sea.",
       age: "If you're under 18, a parent or guardian has to pay for in-game items, including anything from the lobby shops.",
       list: ["A wild island with zones to discover, from Sunny Plains to Ash Volcano","Gather, craft tools and weapons, and watch health, stamina, food and water","Tame dinosaurs with tranquilizer arrows and food, then ride them","Breeding, eggs, mutations and evolution for your tamed creatures","Four tameable boss Rexes and a Boss Book of 60 bosses across six lands","Build a kingdom with walls, towers and guards, and defend it from raids","Portals to JRC City, Montshop, Castle Mansion, Heaven and seven planets","Seasons, weather and world events, plus 102 skills to learn","7 main characters, including Joseperez6528, Edgar and Female MC"],
+      safe: [["Age","No age rating yet"],["Flashing","Not cleared yet. Flashing has been seen in testing and is being fixed before release."],["Chat","No online play or chat yet"],["Purchases","Some in-game items will cost money"]],
       details: [["Developer","JRC Gaming Industry"],["Price","Free to play, with in-game purchases"],["Plays in","JRC Gaming Engine, or a web browser on Windows and Mac"],["Status","In development"],["Download",'<span class="soon">Coming soon</span>']],
       trailer: true
     },
@@ -636,6 +676,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
       shots: [["engine-town.jpg","A town scene in the editor","JRC Gaming Engine editor showing a town scene."],["engine-orb.jpg","Orb Collector, built in the editor","JRC Gaming Engine editor showing Orb Collector, a walled arena with crates and glowing orbs."],["engine-materials.jpg","Materials like wood, brick, marble and gold","JRC Gaming Engine running a scene of material samples."]],
       about: "One app to build 3D games, with an AI helper and a model maker built in. Build 3D games with Lua scripting, realistic lighting and your projects kept on your own device.",
       cards: [["Made for beginners","Built to be the easiest engine to learn and get help with."],["JRC AI helper","An optional assistant powered by Claude that can read and write your scenes and scripts. It works once you add your own Claude API key."],["JRC Forge","Turn words or a picture into a 3D model, keep your models in one place, and rig and animate them."],["Lua scripting","Write your game in Lua, with built-in saving and loading of player progress."],["Realistic lighting","Bounced light, light shafts, height fog, reflections and automatic exposure."],["Private by design","No accounts, ads or tracking. Your projects stay on your own device."]],
+      safe: [["Age","No age rating. JRC AI needs an Anthropic key, which has its own age rules."],["Flashing","Not checked. Projects people make could contain flashing."],["Chat","No chat with other people"],["Purchases","None from JRC. Using your own Claude API key can cost money."]],
       details: [["Developer","JRC Gaming Industry"],["Price","Free"],["Works in","Web browser, nothing to download"],["Account","None needed"],["How to start",'<a href="../engine/">Beginner guide</a>'],["Windows app",'<span class="soon">Coming soon</span>']]
     },
     prints: {
@@ -678,6 +719,30 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   };
 
   const $ = id => document.getElementById(id);
+
+  // Wishlist, library and settings: kept on this device only, never sent anywhere
+  const KEY = "jrc-store";
+  const list = a => Array.isArray(a) ? [...new Set(a)].filter(k => typeof k === "string" && Object.hasOwn(items, k)) : [];
+  const readMine = () => { let d = {}; try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {} return { wish: list(d.wish), lib: list(d.lib), calm: typeof d.calm === "boolean" ? d.calm : null }; };
+  let mine = readMine();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mine)); return true; } catch (e) { return false; } };
+  const drawMine = () => {
+    $("lib-list").innerHTML = mine.lib.map(row).join(""); $("wish-list").innerHTML = mine.wish.map(row).join("");
+    $("lib-list").hidden = !mine.lib.length; $("lib-empty").hidden = !!mine.lib.length;
+    $("wish-list").hidden = !mine.wish.length; $("wish-empty").hidden = !!mine.wish.length;
+    $("lib-clear").hidden = !mine.lib.length && !mine.wish.length;
+  };
+  const opened = id => { mine.lib = [id, ...mine.lib.filter(k => k !== id)]; save(); drawMine(); };
+  $("lib-clear").addEventListener("click", () => { mine.lib = []; mine.wish = []; save(); drawMine(); });
+  const still = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  const calm = () => mine.calm === null ? still.matches : mine.calm;
+  const glide = () => calm() ? "auto" : "smooth";
+  const drawCalm = () => { document.documentElement.classList.toggle("calm", calm()); $("calm").setAttribute("aria-checked", String(calm())); $("calm-t").textContent = calm() ? "On" : "Off"; };
+  $("calm").addEventListener("click", () => { mine.calm = !calm(); save(); drawCalm(); });
+  // Another open copy of the store changed something
+  addEventListener("storage", e => { if (e.key === KEY || e.key === null) { mine = readMine(); drawMine(); drawCalm(); } });
+  drawMine(); drawCalm();
+
   $("home-features").innerHTML = feature("eternal","Out now on Roblox") + feature("engine","Free engine") + feature("primal","Free to play");
   const filt = { all: () => true, games: k => items[k].kind === "games", tools: k => items[k].kind === "tools", roblox: k => items[k].platform === "Roblox", free: k => items[k].price === "Free", soon: k => items[k].price === "Coming soon" };
   const fname = { all: "Everything in the store", games: "Games", tools: "Engine & Tools", roblox: "On Roblox", free: "Free", soon: "Coming soon" };
@@ -694,10 +759,10 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   dots.innerHTML = cards.map((_, i) => `<button type="button" aria-label="Show featured item ${i + 1}"></button>`).join("");
   const dbtn = [...dots.children];
   const markDot = () => { const i = Math.round(fs.scrollLeft / (cards[0].offsetWidth + 12)); dbtn.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false")); return i; };
-  dbtn.forEach((d, i) => d.addEventListener("click", () => fs.scrollTo({ left: cards[i].offsetLeft - 16, behavior: "smooth" })));
+  dbtn.forEach((d, i) => d.addEventListener("click", () => fs.scrollTo({ left: cards[i].offsetLeft - 16, behavior: glide() })));
   fs.addEventListener("scroll", markDot, { passive: true }); markDot();
-  if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-    setInterval(() => { if (!$("v-home").classList.contains("on") || fs.matches(":hover") || fs.scrollWidth <= fs.clientWidth + 4) return; const i = (markDot() + 1) % cards.length; fs.scrollTo({ left: cards[i].offsetLeft - 16, behavior: "smooth" }); }, 6000);
+  {
+    setInterval(() => { if (calm() || !$("v-home").classList.contains("on") || fs.matches(":hover") || fs.scrollWidth <= fs.clientWidth + 4) return; const i = (markDot() + 1) % cards.length; fs.scrollTo({ left: cards[i].offsetLeft - 16, behavior: glide() }); }, 6000);
   }
   $("games-features").innerHTML = feature("eternal","Out now on Roblox") + feature("primal","Free to play") + feature("next","Coming soon");
   $("games-list").innerHTML = order.filter(k => items[k].kind === "games").map(row).join("");
@@ -706,19 +771,30 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
 
   // Search (filters on this page only; nothing is sent anywhere)
   const q = $("q");
+  const ideas = [...new Set(order.flatMap(k => [items[k].name, ...items[k].chips.map(c => c[0]), ...(items[k].cards || []).map(c => c[0])]))];
   const runSearch = () => {
     const t = q.value.trim().toLowerCase();
     const hits = order.filter(k => { const it = items[k]; if (!t) return true; const text = [it.name, it.cat, it.tagline, it.about, it.platform, it.price, ...(it.list||[]), ...(it.cards||[]).flat(), ...(it.chips||[]).map(c=>c[0])].join(" ").toLowerCase(); return t.split(/\s+/).every(w => text.includes(w)); });
+    const by = $("sort").value;
+    if (by === "az") hits.sort((a, b) => items[a].name.localeCompare(items[b].name));
+    if (by === "now") hits.sort((a, b) => !!items[b].link - !!items[a].link);
+    $("s-count").textContent = hits.length === 1 ? "1 result" : hits.length + " results";
+    const words = t ? ideas.filter(w => w.toLowerCase() !== t && (" " + w.toLowerCase()).includes(" " + t)).slice(0, 6) : ["Roblox", "Free", "Dinosaurs", "Lua scripting", "3D printing"];
+    $("sgs").innerHTML = words.map(w => `<button type="button" data-word="${esc(w)}">${esc(w)}</button>`).join("");
     $("search-list").innerHTML = hits.map(row).join("");
     $("search-list").hidden = !hits.length; $("search-empty").hidden = !!hits.length;
   };
-  q.addEventListener("input", runSearch); runSearch();
+  q.addEventListener("input", runSearch); $("sort").addEventListener("change", runSearch); runSearch();
+  $("sgs").addEventListener("click", e => { const b = e.target.closest("[data-word]"); if (b) { q.value = b.dataset.word; runSearch(); q.focus(); } });
 
   // Address: stays inside the store page, never leaves it
   const setHash = h => { try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (e) {} };
   // Tabs
-  const titles = {home:"Home",games:"Games",tools:"Engine & Tools",search:"Search",more:"More"};
+  const titles = {home:"Home",games:"Games",tools:"Engine & Tools",search:"Search",library:"Library",more:"More"};
+  let tab = "home";
   const showTab = (t, push = true) => {
+    tab = t;
+    $("libbtn").setAttribute("aria-current", t === "library" ? "page" : "false");
     document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t));
     document.querySelectorAll(".tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false"));
     $("ttl").textContent = titles[t];
@@ -733,8 +809,18 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   // Detail sheet
   const sheet = $("sheet");
   let lastFocus = null;
+  const heart = id => { const on = mine.wish.includes(id); return `<svg aria-hidden="true"><use href="#i-heart"/></svg>${on ? "In wishlist" : "Wishlist"}`; };
+  const alike = id => order.filter(k => k !== id && k !== "next").sort((a, b) => (items[b].kind === items[id].kind) - (items[a].kind === items[id].kind)).slice(0, 3);
+  const shareItem = async id => {
+    const url = document.querySelector('link[rel="canonical"]').href + "#jrc-item-" + id, name = items[id].name;
+    if (navigator.share) { try { await navigator.share({ title: name, text: name + " on JRC Store", url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    let msg = "Link copied.";
+    try { await navigator.clipboard.writeText(url); } catch (e) { msg = "Copy this link: " + url; }
+    $("d-note").textContent = msg;
+  };
   const openItem = id => {
-    const it = items[id]; if (!it) return;
+    if (!Object.hasOwn(items, id)) return;
+    const it = items[id];
     const shots = (it.shots||[]).map(([src, cap, alt]) => src
       ? `<figure><img src="${src}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`
       : `<figure><div class="ph"><span><svg viewBox="0 0 24 24" style="width:28px;height:28px;color:var(--gold)" aria-hidden="true"><use href="#i-photo"/></svg><br>${esc(cap)}</span></div></figure>`).join("");
@@ -745,6 +831,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
           <div><h2 id="d-title">${esc(it.name)}</h2><p class="dev">${esc(it.dev)}</p>
             <div class="dact">${it.link ? `<a class="get big" style="display:inline-grid;place-items:center;text-decoration:none" href="${it.link}" ${it.guide ? "data-run" : 'target="_blank" rel="noopener"'} data-note>${esc(it.bigText)}</a>` : `<button class="get big ${["Get","Play","Open"].includes(it.btnText)?"":"soonb"}" type="button" data-note>${esc(it.bigText)}</button>`}${it.guide ? ` <a style="display:inline-block;padding:10px 6px" href="${it.guide}">How to start</a>` : ""}</div>
           </div></div>
+        <div class="dact"><button class="act" type="button" id="d-wish" aria-pressed="${mine.wish.includes(id)}">${heart(id)}</button><button class="act" type="button" id="d-share"><svg aria-hidden="true"><use href="#i-share"/></svg>Share</button></div>
         <p class="note" role="status" id="d-note"></p>
         <div class="istrip">
           <div><small>Ratings</small><b>No ratings yet</b></div>
@@ -762,10 +849,20 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
         ${it.buyspot ? `<div class="buyspot"><span class="amt">Price: coming soon</span><p style="color:var(--mute);font-size:14px">Payments will be handled securely by a payment service when the game launches.</p><p class="age" style="margin:0"><span class="b18" aria-hidden="true">18</span><span>If you're under 18, a parent or guardian has to pay for this game.</span></p></div>` : ""}
         ${it.list ? `<div class="dsec"><h3>What's inside</h3><ul class="fl">${it.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
         ${it.cards ? `<div class="dsec"><h3>Features</h3><div class="cards">${it.cards.map(([t,d]) => `<div class="card"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("")}</div></div>` : ""}
+        ${it.safe ? `<div class="dsec"><h3>Safety</h3><table class="det">${it.safe.map(([k,v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table></div>` : ""}
         <div class="dsec"><h3>Details</h3><table class="det">${it.details.map(([k,v]) => `<tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join("")}</table></div>
+        <div class="dsec"><h3>You might also like</h3><div class="list">${alike(id).map(row).join("")}</div></div>
       </div>`;
-    $("d-body").querySelector("[data-note]").addEventListener("click", () => { $("d-note").textContent = it.note; });
-    lastFocus = document.activeElement;
+    $("d-body").querySelector("[data-note]").addEventListener("click", () => { $("d-note").textContent = it.note; if (it.link && !it.guide) opened(id); });
+    $("d-wish").addEventListener("click", e => {
+      const on = !mine.wish.includes(id), b = e.currentTarget;
+      mine.wish = on ? [id, ...mine.wish] : mine.wish.filter(k => k !== id);
+      const kept = save(); drawMine();
+      b.setAttribute("aria-pressed", on); b.innerHTML = heart(id);
+      $("d-note").textContent = !kept ? "This browser won't let the store save, so this only lasts until you close it." : on ? "Saved to your wishlist on this device." : "Removed from your wishlist.";
+    });
+    $("d-share").addEventListener("click", () => shareItem(id));
+    if (!sheet.classList.contains("open")) lastFocus = document.activeElement;
     sheet.classList.add("open"); sheet.scrollTop = 0;
     document.body.style.overflow = "hidden";
     $("close").focus();
@@ -773,7 +870,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   };
   const closeItem = () => {
     sheet.classList.remove("open"); document.body.style.overflow = "";
-    const t = document.querySelector('.tabbar button[aria-current="page"]').dataset.tab;
+    const t = tab;
     setHash(t === "home" ? "" : "jrc-" + t);
     if (lastFocus) lastFocus.focus();
   };
@@ -785,6 +882,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   let runFocus = null, runOverflow = "";
   const openEngine = (push = true) => {
     if (run.classList.contains("on")) return;
+    opened("engine");
     let f = run.querySelector("iframe");
     if (!f) {
       f = document.createElement("iframe");
@@ -820,6 +918,9 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   if (h === "open-engine") openEngine(false);
   else if (h.startsWith("item-")) openItem(h.slice(5));
   else if (titles[h] && h !== "home") showTab(h, false);
+
+  // Keep the store pages on the device so they open without internet
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 </script>
 </body>
