@@ -308,6 +308,28 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1250"/><stop offset=".45" stop-color="#c2417a"/><stop offset=".75" stop-color="#ff8a4c"/><stop offset="1" stop-color="#ffc46b"/></linearGradient>
     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8705a"/><stop offset=".18" stop-color="#7a3a7a"/><stop offset="1" stop-color="#0b1d3a"/></linearGradient>
     <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6cf"/><stop offset=".55" stop-color="#ffd36b"/><stop offset="1" stop-color="#ff9a4c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cgsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1238"/><stop offset=".6" stop-color="#4a3a86"/><stop offset="1" stop-color="#d08aa6"/></linearGradient>
+    <linearGradient id="atsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06100b"/><stop offset=".6" stop-color="#14533a"/><stop offset="1" stop-color="#2a8f5c"/></linearGradient>
+    <symbol id="castleart" viewBox="0 0 1600 900">
+      <rect width="1600" height="900" fill="url(#cgsky)"/>
+      <g fill="#fff" opacity=".7"><circle cx="180" cy="120" r="3"/><circle cx="380" cy="220" r="2"/><circle cx="560" cy="90" r="2.4"/><circle cx="1090" cy="110" r="2.4"/><circle cx="1440" cy="240" r="3"/><circle cx="1330" cy="380" r="2"/><circle cx="260" cy="400" r="2"/></g>
+      <circle cx="1240" cy="190" r="78" fill="#fff3d6"/>
+      <path d="M0 720Q400 600 800 690T1600 660V900H0z" fill="#241c55"/>
+      <rect x="500" y="470" width="112" height="270" fill="#e9e2f4"/><path d="M482 470h148l-74-150z" fill="#b98a3a"/><rect x="988" y="470" width="112" height="270" fill="#e9e2f4"/><path d="M970 470h148l-74-150z" fill="#b98a3a"/><rect x="735" y="300" width="130" height="440" fill="#e9e2f4"/><path d="M717 300h166l-83-190z" fill="#b98a3a"/>
+      <path d="M612 740V540h20v-22h30v22h30v-22h30v22h156v-22h30v22h30v-22h30v22h20v200z" fill="#d6cbe9"/>
+      <g fill="#ffd98a"><rect x="545" y="520" width="22" height="42" rx="11"/><rect x="1033" y="520" width="22" height="42" rx="11"/><rect x="789" y="360" width="22" height="42" rx="11"/><rect x="690" y="560" width="22" height="42" rx="11"/><rect x="888" y="560" width="22" height="42" rx="11"/><rect x="789" y="470" width="22" height="42" rx="11"/></g>
+      <path d="M745 740v-84a55 55 0 0 1 110 0v84z" fill="#6b3f63"/>
+      <path d="M745 740h110l150 160H595z" fill="#c96a8c"/><path d="M745 740h12L625 900h-30zM843 740h12l150 160h-30z" fill="#e8c06a"/>
+    </symbol>
+    <symbol id="throwart" viewBox="0 0 1600 900">
+      <rect width="1600" height="900" fill="url(#atsky)"/>
+      <path d="M0 260l180-70 170 130 130-40 170 260L560 900H0zM1600 260l-180-70-170 130-130-40-170 260 90 360h560z" fill="#0f1f17"/>
+      <path d="M0 420l210-60 200 210 190 330H0zM1600 420l-210-60-200 210-190 330h600z" fill="#173424"/>
+      <path d="M730 520h140l330 380H400z" fill="#0a120e"/>
+      <g stroke="#3dff8b" stroke-width="6" opacity=".75"><path d="M730 520L400 900M870 520l330 380"/><path d="M688 570h224M628 640h344M545 735h510" opacity=".5"/></g>
+      <path d="M560 830Q640 420 860 330" fill="none" stroke="#3dff8b" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 34" opacity=".8"/>
+      <g transform="translate(900 300) rotate(-16)"><path d="M-46-70v-28q0-16 16-16h60q16 0 16 16v28" fill="none" stroke="#e9fff2" stroke-width="14"/><rect x="-120" y="-72" width="240" height="160" rx="22" fill="#15211b" stroke="#3dff8b" stroke-width="10"/><path d="M-120-4h240" stroke="#3dff8b" stroke-width="8"/><path d="M0-42l14 28 31 4-23 22 6 31-28-15-28 15 6-31-23-22 31-4z" fill="#ffd23f"/></g>
+    </symbol>
     <symbol id="seaart" viewBox="0 0 1600 900">
       <rect width="1600" height="560" fill="url(#sky)"/>
       <g fill="#fff" opacity=".7"><circle cx="160" cy="80" r="2"/><circle cx="420" cy="40" r="1.6"/><circle cx="700" cy="110" r="1.4"/><circle cx="1180" cy="60" r="2"/><circle cx="1420" cy="130" r="1.5"/><circle cx="980" cy="30" r="1.2"/></g>
@@ -476,6 +498,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   <div class="sub" id="m-news">
     <button class="back" type="button" data-more="menu">‹ More</button>
     <div class="ph"><h1>News and updates</h1></div>
+    <article class="post"><p class="pm"><time datetime="2026-12-29">Dec 29, 2026</time><span class="chip">Games</span></p><h3>Three more games are on the way</h3><p>Santa vs. Frost King Grumblefrost, Anime Throwing Simulator and Castle of Glamour now have pages in the store. Add them to your wishlist to find them later.</p></article>
     <article class="post"><p class="pm"><time datetime="2026-12-28">Dec 28, 2026</time><span class="chip">Engine</span></p><h3>Open JRC Gaming Engine from the store</h3><p>The engine opens in your browser, and a <a href="../engine/">new beginner page</a> shows how to make a first game.</p></article>
     <article class="post"><p class="pm"><span class="chip sea">Eternal Sea</span><span class="chip sea">Out now</span></p><h3>Legends of the Eternal Sea is out on Roblox</h3><p>Our anime-style sea adventure is out now. <a href="https://www.roblox.com/games/90501500117603/Legends-Of-The-Eternal-Sea" target="_blank" rel="noopener">Play it on Roblox</a>.</p></article>
     <article class="post"><p class="pm"><time datetime="2026-12-22">Dec 22, 2026</time><span class="chip sea">Eternal Sea</span></p><h3>Legends of the Eternal Sea comes first</h3><p>Our new anime-style sea adventure for Roblox is now the main project. Primal Survival is paused and will come back after it.</p></article>
@@ -631,6 +654,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const seaSvg = (cls = "", label = "") => `<svg class="${cls}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><use href="#seaart"/></svg>`;
   const seaIcon = `<svg viewBox="880 380 360 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#seaart" width="1600" height="900"/></svg>`;
+  const drawn = (id, cls = "", label = "") => seaSvg(cls, label).replace("#seaart", "#" + id);
   const U18 = "If you're under 18, a parent or guardian has to pay for anything that costs money.";
 
   const items = {
@@ -679,6 +703,45 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
       safe: [["Age","No age rating. JRC AI needs an Anthropic key, which has its own age rules."],["Flashing","Not checked. Projects people make could contain flashing."],["Chat","No chat with other people"],["Purchases","None from JRC. Using your own Claude API key can cost money."]],
       details: [["Developer","JRC Gaming Industry"],["Price","Free"],["Works in","Web browser, nothing to download"],["Account","None needed"],["How to start",'<a href="../engine/">Beginner guide</a>'],["Windows app",'<span class="soon">Coming soon</span>']]
     },
+    santa: {
+      name: "Santa vs. Frost King Grumblefrost", kind: "games", cat: "Game · Christmas adventure", acc: "var(--sea)",
+      chips: [["Christmas","sea"],["Coming soon",""]],
+      icon: `<img src="santa-village.jpg" width="1280" height="720" alt="" style="object-position:50% 50%">`, btn: "soon", btnText: "Soon", bigText: "Coming soon", note: "Not out yet. Add it to your wishlist to find it here later.", price: "Coming soon", platform: "Windows",
+      dev: "JRC Gaming Industry · made in JRC Gaming Engine",
+      tagline: "Pick up the candy cane sword, free the frozen elves and save Christmas.",
+      hero: () => `<img src="santa-village.jpg" width="1280" height="720" alt="Santa in a red cape faces a lit Christmas tree with presents in a snowy village at night.">`,
+      shots: [["santa-village.jpg","The Christmas village","Santa stands in a snowy village in front of a lit Christmas tree with presents."],["santa-pines.jpg","Whispering Pines","Santa walks through a snowy pine forest."],["santa-krampus.jpg","Krampus and the Forest Bell","Santa faces Krampus under a big golden bell in the forest."],["santa-glacier.jpg","The Hollow King's throne hall","Santa and Jack Frost face the Hollow King in a hall of blue ice."],["santa-lobby.jpg","The lobby","Santa's lobby, with a list of capes to choose from."]],
+      about: "Frozen elves, a missing Christmas and a very sleepy ice king. Play as Santa through three missions, from the village to Whispering Pines and Grumblefrost Glacier, with Jack Frost at your side.",
+      list: ["Three missions with a boss in each","Free the frozen elves and meet Jack Frost, who fights beside you","Open presents with your name on the tag","Free rewards for playing","Capes, swords and pets to collect","Never pay to win: the shop and passes only have looks"],
+      safe: [["Age","No age rating yet"],["Flashing","Goes through our own flashing checks. Not independently tested."],["Chat","No online play or chat"],["Purchases","Planned: looks only. Everything can also be earned free."]],
+      details: [["Developer","JRC Gaming Industry"],["Price","The full game will be free"],["Status","In development"],["Release",'<span class="soon">Coming soon</span>']]
+    },
+    anime: {
+      name: "Anime Throwing Simulator", kind: "games", cat: "Game · Simulator", acc: "var(--green)",
+      chips: [["Roblox","sea"],["Anime style",""],["Coming soon",""]],
+      icon: `<svg viewBox="740 140 320 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#throwart" width="1600" height="900"/></svg>`, btn: "soon", btnText: "Soon", bigText: "Coming soon", note: "Not out yet. Add it to your wishlist to find it here later.", price: "Coming soon", platform: "Roblox",
+      dev: "JRC Gaming Industry",
+      tagline: "Throw a case as far as you can and see which anime character comes out.",
+      hero: () => drawn("throwart", "", "Drawing of a glowing green case flying down a lane between cliffs"), heroNote: "Concept art",
+      shots: [[null,"Game screenshots coming soon"]],
+      about: "Time your throw, send the case flying through ten lands and catch the character inside. Characters walk around in your pen and earn money for stronger cases and more power.",
+      list: ["Ten lands to throw through","Seven cases, from Starter to Eternal","30 original anime characters to collect","Train on the pull-up stands to throw farther","Upgrade your pen and boost your power","Golden, Crystal and Cosmic versions"],
+      safe: [["Age","No age rating yet"],["Flashing","Designed to avoid flashing. Not independently tested."],["Chat","Plays online with others. Roblox runs the chat and its parental controls."],["Random items","What comes out of a case is random. The game has a page that shows the chances."],["Purchases","Not decided yet"]],
+      details: [["Developer","JRC Gaming Industry"],["Platform","Roblox"],["Status","In testing"],["Release",'<span class="soon">Coming soon</span>']]
+    },
+    castle: {
+      name: "Castle of Glamour", kind: "games", cat: "Game · Fashion", acc: "var(--rose)",
+      chips: [["Roblox","sea"],["Dress up","gold"],["Coming soon",""]],
+      icon: `<svg viewBox="560 90 480 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#castleart" width="1600" height="900"/></svg>`, btn: "soon", btnText: "Soon", bigText: "Coming soon", note: "Not out yet. Add it to your wishlist to find it here later.", price: "Coming soon", platform: "Roblox",
+      dev: "JRC Gaming Industry",
+      tagline: "Dress up, walk the royal runway and explore a giant castle.",
+      hero: () => drawn("castleart", "", "Drawing of a castle at night with golden roofs and a rose carpet"), heroNote: "Concept art",
+      shots: [[null,"Game screenshots coming soon"]],
+      about: "A fashion and castle game for all ages. Get a theme, choose your outfit, walk the runway and vote with kind choices. Everyone earns something in every round.",
+      list: ["Fashion shows with a new theme each round","Kind voting, with only nice choices","A giant castle to explore","Your own home","Pets","Six storybooks to find"],
+      safe: [["Age","No age rating yet"],["Flashing","Designed to avoid flashing. Not independently tested."],["Chat","Made around ready-made kind messages. Never share your real name, age, address or phone number."],["Purchases","Not decided yet"]],
+      details: [["Developer","JRC Gaming Industry"],["Platform","Roblox"],["Status","In testing"],["Release",'<span class="soon">Coming soon</span>']]
+    },
     prints: {
       name: "3D prints", kind: "tools", cat: "3D printing · Made by JRC", acc: "var(--orange)",
       chips: [["3D printing","orange"],["Coming soon",""]],
@@ -703,7 +766,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
       details: [["Developer","JRC Gaming Industry"],["Price",'<span class="soon">Coming soon</span>']]
     }
   };
-  const order = ["eternal","primal","engine","prints","next"];
+  const order = ["eternal","engine","santa","anime","castle","primal","prints","next"];
 
   const row = id => {
     const it = items[id];
@@ -714,7 +777,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   const ranked = (id, n) => row(id).replace('<div class="item">', `<div class="item rk"><span class="rank">${n}</span>`);
   const feature = (id, kick) => {
     const it = items[id];
-    const art = id === "eternal" ? seaSvg("art") : it.hero().replace("<img ", '<img class="art" ');
+    const art = it.heroNote ? it.hero().replace('<svg class=""', '<svg class="art"') : it.hero().replace("<img ", '<img class="art" ');
     return `<button class="feature" type="button" data-open="${id}">${art}<span class="kick">${esc(kick)}</span><span class="fbody"><span class="ft">${esc(it.name)}</span><p>${esc(it.tagline)}</p><span class="mini"><span class="icon" style="width:44px;height:44px;border-radius:12px">${it.icon}</span><span class="chips" style="margin:0">${it.chips.slice(0,2).map(([t,c]) => `<span class="chip ${c}">${esc(t)}</span>`).join("")}</span></span></span></button>`;
   };
 
@@ -764,7 +827,7 @@ table.det tr:last-child th,table.det tr:last-child td{border-bottom:0}
   {
     setInterval(() => { if (calm() || !$("v-home").classList.contains("on") || fs.matches(":hover") || fs.scrollWidth <= fs.clientWidth + 4) return; const i = (markDot() + 1) % cards.length; fs.scrollTo({ left: cards[i].offsetLeft - 16, behavior: glide() }); }, 6000);
   }
-  $("games-features").innerHTML = feature("eternal","Out now on Roblox") + feature("primal","Free to play") + feature("next","Coming soon");
+  $("games-features").innerHTML = feature("eternal","Out now on Roblox") + feature("santa","Coming soon") + feature("castle","Coming soon");
   $("games-list").innerHTML = order.filter(k => items[k].kind === "games").map(row).join("");
   $("tools-features").innerHTML = feature("engine","Free for beginners") + feature("prints","3D printing");
   $("tools-list").innerHTML = order.filter(k => items[k].kind === "tools").map(row).join("");
